@@ -12,11 +12,16 @@ public with sharing class CarSalePlaygroundController {
     @AuraEnabled
     public static void publishCarSaleEvents(List<CarSaleEvent__e> events) {
         try {
-            // TODO - publish with callback
-            EventBus.publish(events);
+            EventBus.publish(events, new FailureCallback());
         } catch (Exception ex) {
             Logger.error(ex);
             throw new AuraHandledException(ex.getMessage());
+        }
+    }
+
+    public class FailureCallback implements EventBus.EventPublishFailureCallback {
+        public void onFailure(EventBus.FailureResult failureResult) {
+            Logger.error(failureResult);
         }
     }
 }

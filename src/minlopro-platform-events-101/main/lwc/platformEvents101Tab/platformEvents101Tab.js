@@ -12,8 +12,6 @@ import EditCarQuantityModal from 'c/editCarQuantityModal';
 import CAR_MODEL_FIELD from '@salesforce/schema/Car__c.Model__c';
 import CAR_SALE_EVENT_MODEL_FIELD from '@salesforce/schema/CarSaleEvent__e.Model__c';
 import CAR_SALE_EVENT_QUANTITY_SOLD_FIELD from '@salesforce/schema/CarSaleEvent__e.QuantitySold__c';
-import CAR_SALE_EVENT_SET_CHECKPOINT_FIELD from '@salesforce/schema/CarSaleEvent__e.SetCheckpoint__c';
-import CAR_SALE_EVENT_THROW_EXCEPTION_FIELD from '@salesforce/schema/CarSaleEvent__e.ThrowException__c';
 
 const KEY_FIELD = 'key';
 const MAX_DRAFT_EVENTS = 15;
@@ -22,8 +20,8 @@ const DEFAULT_DRAFT_EVENTS_COUNT = 3;
 const CAR_MODEL_FIELD_API_NAME = CAR_MODEL_FIELD.fieldApiName;
 const MODEL_FIELD_API_NAME = CAR_SALE_EVENT_MODEL_FIELD.fieldApiName;
 const QUANTITY_SOLD_FIELD_API_NAME = CAR_SALE_EVENT_QUANTITY_SOLD_FIELD.fieldApiName;
-const SET_CHECKPOINT_FIELD_API_NAME = CAR_SALE_EVENT_SET_CHECKPOINT_FIELD.fieldApiName;
-const THROW_EXCEPTION_FIELD_API_NAME = CAR_SALE_EVENT_THROW_EXCEPTION_FIELD.fieldApiName;
+const STOCK_CHECK_LABEL_FIELD = 'stockCheckLabel';
+const STOCK_CHECK_VARIANT_FIELD = 'stockCheckVariant';
 
 const QUANTITY_OPTIONS = Array.from({ length: 10 }, (_, index) => {
     const quantity = String(index + 1);
@@ -56,6 +54,10 @@ export default class PlatformEvents101Tab extends LightningElement {
         });
     }
 
+    get stockByModel() {
+        return Object.fromEntries(this.cars.map((car) => [car[CAR_MODEL_FIELD_API_NAME], car.QuantityAvailable__c]));
+    }
+
     get columns() {
         return [
             {
@@ -83,16 +85,12 @@ export default class PlatformEvents101Tab extends LightningElement {
                 }
             },
             {
-                label: 'Set Checkpoint',
-                fieldName: SET_CHECKPOINT_FIELD_API_NAME,
-                type: 'boolean',
-                editable: true
-            },
-            {
-                label: 'Throw Exception',
-                fieldName: THROW_EXCEPTION_FIELD_API_NAME,
-                type: 'boolean',
-                editable: true
+                label: 'Stock Check',
+                fieldName: STOCK_CHECK_LABEL_FIELD,
+                type: 'customBadge',
+                typeAttributes: {
+                    variant: { fieldName: STOCK_CHECK_VARIANT_FIELD }
+                }
             },
             {
                 type: 'action',
@@ -107,6 +105,13 @@ export default class PlatformEvents101Tab extends LightningElement {
         ];
     }
 
+    get draftEventsForDisplay() {
+        return this.draftEvents.map((draftEvent) => ({
+            ...draftEvent,
+            ...this.getStockCheckFields(draftEvent)
+        }));
+    }
+
     get doDisablePublish() {
         return this.loading || isEmpty(this.draftEvents);
     }
@@ -115,10 +120,37 @@ export default class PlatformEvents101Tab extends LightningElement {
         return {
             key: uniqueId(),
             [MODEL_FIELD_API_NAME]: '',
-            [QUANTITY_SOLD_FIELD_API_NAME]: '1',
-            [SET_CHECKPOINT_FIELD_API_NAME]: false,
-            [THROW_EXCEPTION_FIELD_API_NAME]: false
+            [QUANTITY_SOLD_FIELD_API_NAME]: '1'
         };
+    }
+
+    getEffectiveFieldValue(draftEvent, fieldApiName) {
+        const pendingEntry = this.draftValues.find((item) => item[KEY_FIELD] === draftEvent[KEY_FIELD]);
+        return pendingEntry && fieldApiName in pendingEntry ? pendingEntry[fieldApiName] : draftEvent[fieldApiName];
+    }
+
+    getStockCheckFields(draftEvent) {
+        const model = this.getEffectiveFieldValue(draftEvent, MODEL_FIELD_API_NAME);
+        const quantitySold = Number(this.getEffectiveFieldValue(draftEvent, QUANTITY_SOLD_FIELD_API_NAME));
+        const stockAvailable = this.stockByModel[model];
+        const exceedsStock =
+            !isEmpty(model) && stockAvailable !== undefined && !Number.isNaN(quantitySold) && quantitySold > stockAvailable;
+        return {
+            [STOCK_CHECK_LABEL_FIELD]: exceedsStock ? 'Exceeds Stock' : 'In Stock',
+            [STOCK_CHECK_VARIANT_FIELD]: exceedsStock ? 'error' : 'info'
+        };
+    }
+
+    normalizeDraftValueKeys(draftValues) {
+        return draftValues.map((item) => {
+            const normalized = { ...item, [KEY_FIELD]: item[KEY_FIELD] || item.context };
+            delete normalized.context;
+            return normalized;
+        });
+    }
+
+    resetErrors() {
+        this.errors = { rows: {}, table: {} };
     }
 
     handleAddRow() {
@@ -132,7 +164,7 @@ export default class PlatformEvents101Tab extends LightningElement {
     handleClear() {
         this.draftEvents = [this.createDraftEvent()];
         this.draftValues = [];
-        this.errors = { rows: {}, table: {} };
+        this.resetErrors();
     }
 
     handleRowAction(event) {
@@ -168,9 +200,7 @@ export default class PlatformEvents101Tab extends LightningElement {
 
     handleCellChange(event) {
         event.stopPropagation();
-        const [changedEntry = {}] = cloneObject(event.detail.draftValues);
-        changedEntry[KEY_FIELD] = changedEntry[KEY_FIELD] || changedEntry.context;
-        delete changedEntry.context;
+        const [changedEntry = {}] = this.normalizeDraftValueKeys(cloneObject(event.detail.draftValues));
         const hasExistingDraft = this.draftValues.some((item) => item[KEY_FIELD] === changedEntry[KEY_FIELD]);
         if (hasExistingDraft) {
             this.draftValues = this.draftValues.map((item) => {
@@ -197,21 +227,34 @@ export default class PlatformEvents101Tab extends LightningElement {
     }
 
     handleSave(event) {
-        const draftValuesByKey = new Map(event.detail.draftValues.map((item) => [item[KEY_FIELD], item]));
+        const normalizedDraftValues = this.normalizeDraftValueKeys(cloneObject(event.detail.draftValues));
+        const draftValuesByKey = new Map(normalizedDraftValues.map((item) => [item[KEY_FIELD], item]));
         this.draftEvents = this.draftEvents.map((item) => {
             return draftValuesByKey.has(item.key) ? { ...item, ...draftValuesByKey.get(item.key) } : item;
         });
         this.draftValues = [];
-        this.errors = { rows: {}, table: {} };
+        this.resetErrors();
     }
 
     handleCancel() {
         this.draftValues = [];
-        this.errors = { rows: {}, table: {} };
+        this.resetErrors();
+    }
+
+    buildEventPayloadsInComposedOrder(composedEvents) {
+        // Takes the exact same array used to validate and render - not a separate copy of it - so
+        // there's no possibility of the published order/content diverging from what's shown.
+        return composedEvents.map((draftEvent) => {
+            return {
+                [MODEL_FIELD_API_NAME]: draftEvent[MODEL_FIELD_API_NAME],
+                [QUANTITY_SOLD_FIELD_API_NAME]: Number(draftEvent[QUANTITY_SOLD_FIELD_API_NAME])
+            };
+        });
     }
 
     async handlePublishAll() {
-        const invalidDraftEvents = this.draftEvents.filter((draftEvent) => {
+        const composedEvents = this.draftEventsForDisplay;
+        const invalidDraftEvents = composedEvents.filter((draftEvent) => {
             return isEmpty(draftEvent[MODEL_FIELD_API_NAME]) || isEmpty(draftEvent[QUANTITY_SOLD_FIELD_API_NAME]);
         });
         if (!isEmpty(invalidDraftEvents)) {
@@ -232,16 +275,9 @@ export default class PlatformEvents101Tab extends LightningElement {
         this.loading = true;
         this.error = null;
         try {
-            const events = this.draftEvents.map((draftEvent) => {
-                return {
-                    [MODEL_FIELD_API_NAME]: draftEvent[MODEL_FIELD_API_NAME],
-                    [QUANTITY_SOLD_FIELD_API_NAME]: Number(draftEvent[QUANTITY_SOLD_FIELD_API_NAME]),
-                    [SET_CHECKPOINT_FIELD_API_NAME]: !!draftEvent[SET_CHECKPOINT_FIELD_API_NAME],
-                    [THROW_EXCEPTION_FIELD_API_NAME]: !!draftEvent[THROW_EXCEPTION_FIELD_API_NAME]
-                };
-            });
+            const events = this.buildEventPayloadsInComposedOrder(composedEvents);
             await publishCarSaleEventsApex({ events });
-            this.errors = { rows: {}, table: {} };
+            this.resetErrors();
             $Toastify.success({
                 message: `Published ${events.length} Car Sale Event(s)! Watch the Log Monitor for processing results.`
             });
