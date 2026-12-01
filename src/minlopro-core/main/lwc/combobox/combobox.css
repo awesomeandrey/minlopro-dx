@@ -14,3 +14,10 @@
 .slds-form-element.slds-has-error .slds-form-element__help {
     display: block;
 }
+
+.slds-listbox__item_no-results {
+    padding: var(--lwc-spacingXSmall, 0.5rem) var(--lwc-spacingSmall, 0.75rem);
+    color: var(--lwc-colorTextWeak, rgb(68, 66, 69));
+    font-style: italic;
+    cursor: default;
+}

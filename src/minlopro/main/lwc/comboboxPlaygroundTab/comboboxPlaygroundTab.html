@@ -5,6 +5,7 @@
             <lightning-button label="Reset" onclick={handleReset}></lightning-button>
             <lightning-button label="Toggle Nullify Options" onclick={handleToggleNullifyOptions}></lightning-button>
             <lightning-button label="Toggle Read Only" onclick={handleToggleReadOnly}></lightning-button>
+            <lightning-button label="Toggle Searchable" onclick={handleToggleSearchable}></lightning-button>
             <lightning-button-menu variant="border-filled">
                 <lightning-menu-item label="Toggle Required" onclick={handleToggleRequired}></lightning-menu-item>
                 <lightning-menu-item label="Set Custom Validity" onclick={handleSetCustomValidity}></lightning-menu-item>
@@ -22,6 +23,7 @@
                             options={dynamicOptions}
                             required={required}
                             read-only={readOnly}
+                            searchable={searchableModeEnabled}
                             onchange={handleChange}
                         ></c-combobox>
                     </div>
