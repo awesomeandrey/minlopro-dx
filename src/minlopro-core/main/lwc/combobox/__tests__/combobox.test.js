@@ -26,7 +26,9 @@ function createCombobox(props = {}) {
 function flushPromises() {
     // Combobox's outside-click listener is (re)attached inside a setTimeout (see c/utilities' `wait()`),
     // so a macrotask flush is needed in addition to the microtask queue;
-    return new Promise((resolve) => setTimeout(resolve, 0));
+    return new Promise((resolve) => {
+        setTimeout(resolve, 0);
+    });
 }
 
 describe('c-combobox searchable mode', () => {

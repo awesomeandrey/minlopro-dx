@@ -1,9 +1,9 @@
 import { api, LightningElement, track } from 'lwc';
 import { formatLabel, isEmptyArray, isNotEmpty, uniqueId, wait, cloneObject, containsIgnoreCase } from 'c/utilities';
 import {
-    FocusedStateManager,
     FixedDropdownMonitor,
     isElementCloseToViewportBottom,
+    DROPDOWN_FLIP_THRESHOLD_PX,
     MULTI_PICKLIST_SEPARATOR
 } from 'c/comboboxUtils';
 
@@ -173,7 +173,6 @@ export default class Combobox extends LightningElement {
     @track errorMessage = '';
     @track isOpen = false;
     @track hideDropdownBound = this.hideDropdown.bind(this);
-    @track comboboxId = FocusedStateManager.generateId();
     @track alignment = 'top'; // 'top' | 'bottom';
     @track fixedDropdownMonitor = null;
     @track searchTerm = ''; // Raw text typed by the user while searchable+open; cleared on close;
@@ -343,14 +342,13 @@ export default class Combobox extends LightningElement {
             selectDropdownElement: () => this.$dropdown,
             hideDropdown: this.hideDropdownBound,
             isModalContext: this.mode === 'fixed-in-modal',
-            debugModeEnabled: this.debugModeEnabled,
-            log: this.log
+            log: this.log.bind(this)
         });
     }
 
     /**
      * Lifecycle hook that's invoked when the component is rendered.
-     * Manages the focus state and attaches an event listener for closing the dropdown.
+     * Attaches an event listener for closing the dropdown when clicked outside.
      */
     renderedCallback() {
         if (this.isDisabledOrReadOnly) {
@@ -359,7 +357,6 @@ export default class Combobox extends LightningElement {
         window.removeEventListener('click', this.hideDropdownBound, { capture: false });
         if (this.isOpen) {
             // Dropdown is open;
-            FocusedStateManager.focus(this.comboboxId);
             // Add event listener to close dropdown when clicked outside;
             wait(() => {
                 /**
@@ -373,7 +370,7 @@ export default class Combobox extends LightningElement {
                 this.fixedDropdownMonitor.applyAndObserve();
             } else {
                 // Calculate dropdown vertical alignment for 'absolute' mode;
-                this.alignment = isElementCloseToViewportBottom(this.$input, 230) ? 'bottom' : 'top';
+                this.alignment = isElementCloseToViewportBottom(this.$input, DROPDOWN_FLIP_THRESHOLD_PX) ? 'bottom' : 'top';
             }
         } else {
             // Dropdown is closed;
@@ -382,7 +379,6 @@ export default class Combobox extends LightningElement {
     }
 
     disconnectedCallback() {
-        FocusedStateManager.unfocus(this.comboboxId);
         window.removeEventListener('click', this.hideDropdownBound, { capture: false });
         this.fixedDropdownMonitor.unobserve();
     }
@@ -390,8 +386,10 @@ export default class Combobox extends LightningElement {
     // Event Handlers;
 
     handleDropdownInputClick(event) {
-        // 'event.stopPropagation()' should be invoked only when user interacts with this specific combobox instance;
-        if (FocusedStateManager.isFocused(this.comboboxId)) {
+        // Stop propagation when acting on an already-open dropdown (self-toggle-close, or
+        // re-clicking a searchable input while open) - otherwise the click would also bubble up
+        // to this instance's own outside-click listener on 'window' and immediately re-close it;
+        if (this.isOpen) {
             event.stopPropagation();
         }
         if (this.searchable) {
