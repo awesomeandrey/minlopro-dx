@@ -58,11 +58,12 @@
         <recaptchaScoreThreshold>0.0</recaptchaScoreThreshold>
     </networkAuthApiSettings>
     <networkMemberGroups>
+        <permissionSet>Minlopro_DigExGuestUser</permissionSet>
+        <permissionSet>Minlopro_User</permissionSet>
         <permissionSet>Minlopro_DigExUser</permissionSet>
-        <profile>Admin</profile>
+        <profile>admin</profile>
         <profile>customer community plus user</profile>
-        <profile>customer community user</profile>
-        <profile>digex partner</profile>
+        <profile>minlopro user</profile>
     </networkMemberGroups>
     <networkPageOverrides>
         <changePasswordPageOverrideSetting>Standard</changePasswordPageOverrideSetting>
@@ -72,7 +73,7 @@
         <selfRegProfilePageOverrideSetting>Designer</selfRegProfilePageOverrideSetting>
     </networkPageOverrides>
     <picassoSite>DigEx1</picassoSite>
-    <selfRegProfile>digex partner</selfRegProfile>
+    <secondaryEmailSenderEnabled>false</secondaryEmailSenderEnabled>
     <selfRegistration>true</selfRegistration>
     <sendWelcomeEmail>false</sendWelcomeEmail>
     <site>DigEx</site>

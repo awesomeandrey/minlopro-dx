@@ -13,6 +13,8 @@ User qaUser = foundUsers[0];
 UserRole qaUserRole = [SELECT Id FROM UserRole WHERE DeveloperName = 'DX_User' LIMIT 1][0];
 update new User(
     Id = qaUser.Id,
+    FirstName = 'Bugsy',
+    LastName = 'Hunter 🐞',
     UserRoleId = qaUserRole.Id,
     Profile = new Profile(Name = 'Minlopro User'),
     UserPermissionsKnowledgeUser = true,
@@ -29,4 +31,4 @@ Database.insert(gMembers, false);
 
 // Assign PSG intended for internal users;
 PermissionSetService service = PermissionSetService.getInstance();
-service.assign(qaUser.Id, Sets.of('Minlopro_PSG_InternalUser'));
+service.assign(qaUser.Id, Sets.of('Minlopro_PSG_InternalUser', 'Minlopro_PSG_DigExUser'));

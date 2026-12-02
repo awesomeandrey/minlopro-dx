@@ -1,7 +1,7 @@
 import { LightningElement, track } from 'lwc';
 import { cloneObject, isEmpty, parseError } from 'c/utilities';
 
-import detectSentiment from '@salesforce/apex/AwsSentimentAnalysisController.detectSentiment';
+import detectSentimentApex from '@salesforce/apex/AwsSentimentAnalysisController.detectSentiment';
 
 // Keyed by the exact 'Sentiment' label Comprehend returns.
 const SENTIMENT_META = {
@@ -69,7 +69,7 @@ export default class AwsSentimentAnalysisTab extends LightningElement {
         this.error = null;
         this.result = null;
         try {
-            const response = await detectSentiment({ text: this.text });
+            const response = await detectSentimentApex({ text: this.text });
             // HTTP API's Lambda integration honors the Lambda's own statusCode as the real
             // transport status, so response.success now reflects validation/Comprehend
             // failures (400/502) too, not just transport-level errors.

@@ -294,6 +294,10 @@
         <field>Opportunity.Type</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Minlopro_DigEx_CaptureSentiment</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Minlopro - User 👤</label>
     <objectPermissions>
