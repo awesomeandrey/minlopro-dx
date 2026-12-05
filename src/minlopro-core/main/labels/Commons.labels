@@ -57,6 +57,14 @@
         <value>{0} items selected</value>
     </labels>
     <labels>
+        <fullName>Commons_Lbl_NoMatchesFound</fullName>
+        <categories>Commons</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Commons_Lbl_NoMatchesFound</shortDescription>
+        <value>No matches found</value>
+    </labels>
+    <labels>
         <fullName>Commons_Lbl_CompleteThisField</fullName>
         <language>en_US</language>
         <protected>false</protected>

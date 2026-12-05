@@ -1,9 +1,9 @@
 import { api, LightningElement, track } from 'lwc';
-import { formatLabel, isEmptyArray, isNotEmpty, uniqueId, wait, cloneObject } from 'c/utilities';
+import { formatLabel, isEmptyArray, isNotEmpty, uniqueId, wait, cloneObject, containsIgnoreCase } from 'c/utilities';
 import {
-    FocusedStateManager,
     FixedDropdownMonitor,
     isElementCloseToViewportBottom,
+    DROPDOWN_FLIP_THRESHOLD_PX,
     MULTI_PICKLIST_SEPARATOR
 } from 'c/comboboxUtils';
 
@@ -12,6 +12,7 @@ import selectOptionLbl from '@salesforce/label/c.Commons_Lbl_SelectOption';
 import selectMultipleOptionsLbl from '@salesforce/label/c.Commons_Lbl_SelectMultipleOptions';
 import nItemsLbl from '@salesforce/label/c.Commons_Lbl_NItems';
 import completeThisFieldLbl from '@salesforce/label/c.Commons_Lbl_CompleteThisField';
+import noMatchesFoundLbl from '@salesforce/label/c.Commons_Lbl_NoMatchesFound';
 
 // Templates;
 import disabledOrReadOnlyTemplate from './comboboxDisabledOrReadOnly.html';
@@ -101,6 +102,14 @@ export default class Combobox extends LightningElement {
     @api showPills = false;
 
     /**
+     * Enables type-to-filter behavior: the input becomes editable and the dropdown
+     * list is live-filtered (case-insensitive substring match on label) as the user
+     * types. Defaults to false to preserve the existing read-only toggle-button behavior.
+     * @type {boolean}
+     */
+    @api searchable = false;
+
+    /**
      * Gets the selected value(s) as a string joined by a separator.
      * For multi-select, values are joined by `MULTI_PICKLIST_SEPARATOR`.
      * For single-select, it returns the selected value.
@@ -164,9 +173,35 @@ export default class Combobox extends LightningElement {
     @track errorMessage = '';
     @track isOpen = false;
     @track hideDropdownBound = this.hideDropdown.bind(this);
-    @track comboboxId = FocusedStateManager.generateId();
     @track alignment = 'top'; // 'top' | 'bottom';
     @track fixedDropdownMonitor = null;
+    @track searchTerm = ''; // Raw text typed by the user while searchable+open; cleared on close;
+
+    get isInputReadOnly() {
+        return !this.searchable;
+    }
+
+    get filteredOptions() {
+        if (!this.searchable || !isNotEmpty(this.searchTerm)) {
+            return this.normalizedOptions;
+        }
+        return this.normalizedOptions.filter((option) => containsIgnoreCase(option.label, this.searchTerm));
+    }
+
+    get hasVisibleOptions() {
+        return !isEmptyArray(this.filteredOptions);
+    }
+
+    get noMatchesFoundLbl() {
+        return noMatchesFoundLbl;
+    }
+
+    get displayValue() {
+        if (this.searchable && this.isOpen) {
+            return this.searchTerm;
+        }
+        return this.inputValueLabel;
+    }
 
     get normalizedOptions() {
         // Convert array-like object to array;
@@ -307,14 +342,13 @@ export default class Combobox extends LightningElement {
             selectDropdownElement: () => this.$dropdown,
             hideDropdown: this.hideDropdownBound,
             isModalContext: this.mode === 'fixed-in-modal',
-            debugModeEnabled: this.debugModeEnabled,
-            log: this.log
+            log: this.log.bind(this)
         });
     }
 
     /**
      * Lifecycle hook that's invoked when the component is rendered.
-     * Manages the focus state and attaches an event listener for closing the dropdown.
+     * Attaches an event listener for closing the dropdown when clicked outside.
      */
     renderedCallback() {
         if (this.isDisabledOrReadOnly) {
@@ -323,7 +357,6 @@ export default class Combobox extends LightningElement {
         window.removeEventListener('click', this.hideDropdownBound, { capture: false });
         if (this.isOpen) {
             // Dropdown is open;
-            FocusedStateManager.focus(this.comboboxId);
             // Add event listener to close dropdown when clicked outside;
             wait(() => {
                 /**
@@ -337,7 +370,7 @@ export default class Combobox extends LightningElement {
                 this.fixedDropdownMonitor.applyAndObserve();
             } else {
                 // Calculate dropdown vertical alignment for 'absolute' mode;
-                this.alignment = isElementCloseToViewportBottom(this.$input, 230) ? 'bottom' : 'top';
+                this.alignment = isElementCloseToViewportBottom(this.$input, DROPDOWN_FLIP_THRESHOLD_PX) ? 'bottom' : 'top';
             }
         } else {
             // Dropdown is closed;
@@ -346,7 +379,6 @@ export default class Combobox extends LightningElement {
     }
 
     disconnectedCallback() {
-        FocusedStateManager.unfocus(this.comboboxId);
         window.removeEventListener('click', this.hideDropdownBound, { capture: false });
         this.fixedDropdownMonitor.unobserve();
     }
@@ -354,14 +386,39 @@ export default class Combobox extends LightningElement {
     // Event Handlers;
 
     handleDropdownInputClick(event) {
-        // 'event.stopPropagation()' should be invoked only when user interacts with this specific combobox instance;
-        if (FocusedStateManager.isFocused(this.comboboxId)) {
+        // Stop propagation when acting on an already-open dropdown (self-toggle-close, or
+        // re-clicking a searchable input while open) - otherwise the click would also bubble up
+        // to this instance's own outside-click listener on 'window' and immediately re-close it;
+        if (this.isOpen) {
             event.stopPropagation();
+        }
+        if (this.searchable) {
+            // Clicking an editable search input should only ever OPEN the dropdown -
+            // it must never toggle-close it (user may just be repositioning the cursor);
+            this.isOpen = true;
+            return;
         }
         // Open / close dropdown;
         this.isOpen = !this.isOpen;
         if (!this.isOpen) {
             this.notifyClose();
+        }
+    }
+
+    handleSearchInput(event) {
+        this.searchTerm = event.target.value;
+        if (!this.isOpen) {
+            this.isOpen = true;
+        }
+    }
+
+    handleInputKeyDown(event) {
+        if (!this.searchable) {
+            return;
+        }
+        if (event.key === 'Escape') {
+            event.stopPropagation();
+            this.hideDropdown();
         }
     }
 
@@ -411,6 +468,9 @@ export default class Combobox extends LightningElement {
         if (this.isOpen) {
             this.isOpen = false;
             this.notifyClose();
+        }
+        if (this.searchable) {
+            this.searchTerm = '';
         }
     }
 

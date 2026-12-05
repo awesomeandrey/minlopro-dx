@@ -7,6 +7,7 @@ export default class ComboboxPlaygroundTab extends LightningElement {
     @track readOnly = false;
     @track required = true;
     @track selectedValueAsStr = null;
+    @track searchableModeEnabled = false;
 
     get dynamicOptions() {
         if (this.nullifiedOptionsModeEnabled) {
@@ -77,6 +78,7 @@ export default class ComboboxPlaygroundTab extends LightningElement {
         this.readOnly = false;
         this.required = true;
         this.selectedValueAsStr = null;
+        this.searchableModeEnabled = false;
         this.$comboboxComponents.forEach((component) => {
             component.setCustomValidity(null);
             component.reportValidity();
@@ -93,6 +95,10 @@ export default class ComboboxPlaygroundTab extends LightningElement {
 
     handleToggleReadOnly() {
         this.readOnly = !this.readOnly;
+    }
+
+    handleToggleSearchable() {
+        this.searchableModeEnabled = !this.searchableModeEnabled;
     }
 
     handleSetCustomValidity() {

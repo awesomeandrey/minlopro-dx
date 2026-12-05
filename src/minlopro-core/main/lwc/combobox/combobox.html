@@ -15,10 +15,12 @@
                     >
                         <input
                             class="slds-input slds-combobox__input"
-                            value={inputValueLabel}
+                            value={displayValue}
                             placeholder={normalizedPlaceholder}
-                            readonly
+                            readonly={isInputReadOnly}
                             onclick={handleDropdownInputClick}
+                            oninput={handleSearchInput}
+                            onkeydown={handleInputKeyDown}
                         />
                         <span class="slds-icon_container slds-input__icon slds-input__icon_right">
                             <lightning-icon icon-name="utility:down" size="xx-small" alternative-text="Down"></lightning-icon>
@@ -33,8 +35,8 @@
                         tabindex="-1"
                         onclick={handleDropdownOptionsContainerClick}
                     >
-                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
-                            <template for:each={normalizedOptions} for:item="option">
+                        <ul lwc:if={hasVisibleOptions} class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <template for:each={filteredOptions} for:item="option">
                                 <li
                                     key={option.value}
                                     data-value={option.value}
@@ -78,6 +80,13 @@
                                     </div>
                                 </li>
                             </template>
+                        </ul>
+                        <ul lwc:else class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <li class="slds-listbox__item slds-listbox__item_no-results" role="presentation">
+                                <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small">
+                                    <span class="slds-truncate">{noMatchesFoundLbl}</span>
+                                </div>
+                            </li>
                         </ul>
                     </div>
                 </div>

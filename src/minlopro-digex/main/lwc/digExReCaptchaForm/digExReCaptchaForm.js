@@ -24,11 +24,20 @@ export default class DigExReCaptchaForm extends LightningElement {
     /** Label for the submit button. */
     @api submitLabel = 'Submit';
 
+    /** When true, hides the internal submit button and the slds-box border (e.g. when a consumer drives submission itself and provides its own container). */
+    @api hideSubmitButton = false;
+
     @track reCaptchaWidget = null;
     @track isReCaptchaValid = false;
     @track error = null;
     @track loading = false;
     @track submitted = false;
+
+    /** Read-only reCAPTCHA verification state, for consumers that don't rely on the formsubmit event. */
+    @api
+    get isValid() {
+        return this.isReCaptchaValid;
+    }
 
     get disableBtn() {
         return this.loading || !this.reCaptchaWidget || !this.isReCaptchaValid;
@@ -36,6 +45,14 @@ export default class DigExReCaptchaForm extends LightningElement {
 
     get showForm() {
         return !this.submitted;
+    }
+
+    get showSubmitButton() {
+        return !this.hideSubmitButton;
+    }
+
+    get containerClass() {
+        return this.hideSubmitButton ? '' : 'slds-box slds-box_small';
     }
 
     async connectedCallback() {

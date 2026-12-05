@@ -12,8 +12,8 @@ public without sharing class ScriptWorker {
         update new User(
             Id = adminUserId,
             UserRoleId = adminRole.Id,
-            FirstName = 'Minlopro',
-            LastName = 'Admin 👨🏻‍💻',
+            FirstName = 'Root',
+            LastName = 'Admiral 👨🏻‍💻',
             Title = 'Administrator',
             UserPreferencesUserDebugModePref = true,
             Country = 'United States',

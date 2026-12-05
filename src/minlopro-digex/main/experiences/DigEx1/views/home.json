@@ -12,6 +12,15 @@
       "renderPriority" : "NEUTRAL",
       "renditionMap" : { },
       "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><span style=\"font-family: monospace; font-size: 14px;\">We're happy you stopped by! ✨ This site is a live Salesforce Experience Cloud playground, so feel free to explore. Click around, try the components, and submit a form or two to see how it all works behind the scenes. 🚀</span></p><p style=\"text-align: center;\"><br></p><p style=\"text-align: center;\"><span style=\"font-family: monospace; font-size: 14px;\">Curious how it's built? 🛠️ Everything that runs this site is open source in the </span><a href=\"https://github.com/awesomeandrey/minlopro-dx\" rel=\"noopener noreferrer\" target=\"null\" style=\"font-family: monospace; font-size: 14px;\"><strong>minlopro-dx repository on GitHub</strong></a><span style=\"font-family: monospace; font-size: 14px;\">, including the metadata, LWCs, Apex and CI/CD pipelines. ⭐ Star it, fork it, or borrow ideas for your own org. Happy exploring! 🙌</span></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "dff8cfff-0eaf-455f-be90-96ba9f3132ed",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
     } ],
     "id" : "b461b045-bc8c-48c5-a289-ef04d3197668",
     "regionName" : "header",
@@ -23,12 +32,12 @@
           "UUID" : "19a50a30-3a60-497a-90ce-f0afe584b3cf",
           "activeTab" : "",
           "tabs" : [ {
-            "UUID" : "8492067f-14d0-433f-b751-d1a342d01e8d",
+            "UUID" : "483004d1-a25b-4aeb-bcbd-45bddf66d520",
             "allowGuestUser" : true,
             "locked" : false,
             "seedComponents" : [ ],
-            "tabKey" : "d9f77",
-            "tabName" : "Help"
+            "tabKey" : "2286e",
+            "tabName" : "What's Up? 🐲"
           }, {
             "UUID" : "c4fb8407-94c2-455b-841b-f31f32bfcd88",
             "allowGuestUser" : true,
@@ -43,6 +52,13 @@
             "seedComponents" : [ ],
             "tabKey" : "4e5c5",
             "tabName" : "Web-To-Case 🙋"
+          }, {
+            "UUID" : "34f4d5af-70d2-464b-8096-4db53cf7aaee",
+            "allowGuestUser" : true,
+            "locked" : false,
+            "seedComponents" : [ ],
+            "tabKey" : "3350d",
+            "tabName" : "YouTube 🔴"
           } ],
           "useOverflowMenu" : true
         }
@@ -52,17 +68,27 @@
       "regions" : [ {
         "components" : [ {
           "componentAttributes" : {
-            "richTextValue" : "<h4><br></h4><h4>&nbsp;Need help with something?</h4><p><br></p><p>Go to the relevant tab and submit lead/case to:</p><ul><li>🐞 Report a problem or issue</li><li>❓ Ask a question about an existing product, order, or account</li><li>📦 Request support or follow up on a service</li></ul><p>&nbsp;</p>"
+            "richTextValue" : "<p><span style=\"color: rgb(255, 255, 255);\">Invisible text placeholder</span></p>"
           },
           "componentName" : "forceCommunity:richTextInline",
-          "id" : "2fab9a70-2676-4c0d-b2fe-fe412bacb39c",
+          "id" : "61599d3a-a1ed-4f13-b425-297900c01b94",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "flowArguments" : "[{\"label\":\"referrer_code\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"{!referrer_code}\"}]",
+            "flowName" : "Minlopro_DigEx_CaptureSentiment"
+          },
+          "componentName" : "forceCommunity:flowCommunity",
+          "id" : "14894daa-264d-4133-9009-ce48e854afe1",
           "renderPriority" : "NEUTRAL",
           "renditionMap" : { },
           "type" : "component"
         } ],
-        "id" : "8492067f-14d0-433f-b751-d1a342d01e8d",
-        "regionLabel" : "Help",
-        "regionName" : "d9f77",
+        "id" : "483004d1-a25b-4aeb-bcbd-45bddf66d520",
+        "regionLabel" : "What's Up? 🐲",
+        "regionName" : "2286e",
         "renditionMap" : { },
         "type" : "region"
       }, {
@@ -91,6 +117,22 @@
         "id" : "e2c14eb9-ff72-43f8-a063-25e557501797",
         "regionLabel" : "Web-To-Case 🙋",
         "regionName" : "4e5c5",
+        "renditionMap" : { },
+        "type" : "region"
+      }, {
+        "components" : [ {
+          "componentAttributes" : {
+            "richTextValue" : "<p><br></p><div class=\"sfdcCbVideoContainer\"><iframe class=\"sfdcCbVideo\" allowfullscreen=\"true\" width=\"100%\" title=\"Video from https://www.youtube.com/embed/DvqtHMrvp8k\" src=\"https://www.youtube.com/embed/DvqtHMrvp8k\"></iframe></div><p>&nbsp;</p>"
+          },
+          "componentName" : "forceCommunity:richTextInline",
+          "id" : "e5664944-6a9e-4ad5-9f8d-a8e2576bb67e",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "34f4d5af-70d2-464b-8096-4db53cf7aaee",
+        "regionLabel" : "YouTube 🔴",
+        "regionName" : "3350d",
         "renditionMap" : { },
         "type" : "region"
       } ],

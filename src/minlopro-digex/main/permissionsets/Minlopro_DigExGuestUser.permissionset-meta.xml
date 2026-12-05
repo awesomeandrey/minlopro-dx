@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <description>Intended for DigEx Guest user solely. Should not be a part of any general permission set group.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Minlopro_DigEx_CaptureSentiment</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Minlopro - DigEx Guest User</label>
     <objectPermissions>
