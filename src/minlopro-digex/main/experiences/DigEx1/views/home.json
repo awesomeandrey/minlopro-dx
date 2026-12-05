@@ -77,7 +77,7 @@
           "type" : "component"
         }, {
           "componentAttributes" : {
-            "flowArguments" : "",
+            "flowArguments" : "[{\"label\":\"referrer_code\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"{!referrer_code}\"}]",
             "flowName" : "Minlopro_DigEx_CaptureSentiment"
           },
           "componentName" : "forceCommunity:flowCommunity",

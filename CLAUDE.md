@@ -19,7 +19,7 @@ Conventions for Apex, LWC, and Aura are defined in `CODECONVENTIONS.md` — alwa
 ## UI / Visual Design
 
 - Follow SLDS (Salesforce Lightning Design System) v1 for all UI work.
-- For component look and feel, reference the [SLDS2 Starter Kit](https://salesforce-ux.github.io/design-system-2-starter-kit/#/app) — it shows styled UI representations of common SLDS elements.
+- For component look and feel, reference the [SLDS Starter Kit for LWC](https://salesforce-ux.github.io/slds-starter-kit-lwc/#/app) — it shows styled UI representations of common SLDS elements.
 
 ## Common Commands
 
