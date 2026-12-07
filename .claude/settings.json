@@ -6,7 +6,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "jq . > .claude/hook-logs/pre-tool-log.json"
+                        "command": "jq . > .claude/hook-logs/pre-tool-log.json 2>/dev/null || true"
                     }
                 ]
             }
@@ -17,7 +17,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "jq . > .claude/hook-logs/post-tool-log.json"
+                        "command": "jq . > .claude/hook-logs/post-tool-log.json 2>/dev/null || true"
                     }
                 ]
             },
@@ -38,7 +38,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "jq . > .claude/hook-logs/user-prompt-submit-log.json"
+                        "command": "jq . > .claude/hook-logs/user-prompt-submit-log.json 2>/dev/null || true"
                     }
                 ]
             }
