@@ -2,9 +2,10 @@
     "Alias": "qauser",
     "FirstName": "Minlopro",
     "LastName": "QA User 🐥",
-    "TimeZoneSidKey": "America/Denver",
+    "TimeZoneSidKey": "Europe/Kyiv",
     "LocaleSidKey": "en_US",
     "EmailEncodingKey": "UTF-8",
     "LanguageLocaleKey": "en_US",
+    "profileName": "Minlopro User",
     "generatePassword": true
 }

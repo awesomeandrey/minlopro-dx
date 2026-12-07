@@ -18,23 +18,35 @@ if (foundUsers.isEmpty()) {
     return;
 }
 User qaUser = foundUsers[0];
-foundUsers = [SELECT Id FROM User WHERE Profile.Name = 'Analytics Cloud Integration User' AND IsActive = TRUE LIMIT 1];
+foundUsers = [
+    SELECT Id
+    FROM User
+    WHERE ProfileId = :Constants.Profiles.AnalyticsCloudIntegrationUser.Id AND IsActive = TRUE
+    LIMIT 1
+];
 if (foundUsers.isEmpty()) {
     System.debug('\n\n CRM Analytics Integration User was not found. \n');
     return;
 }
 User analyticsIntegrationUser = foundUsers[0];
 
-// Add user to public groups
-List<GroupMember> gMembers = new List<GroupMember>();
-for (Group targetGroup : [SELECT Id FROM Group WHERE DeveloperName IN ('CrmAnalyticsUsers')]) {
-    gMembers.add(new GroupMember(GroupId = targetGroup.Id, UserOrGroupId = adminUser.Id));
-    gMembers.add(new GroupMember(GroupId = targetGroup.Id, UserOrGroupId = qaUser.Id));
-}
+// Add users to public groups
+Id crmAnalyticsGroupId = Constants.Groups.CrmAnalyticsUsers.Id;
+List<GroupMember> gMembers = new List<GroupMember>{
+    new GroupMember(GroupId = crmAnalyticsGroupId, UserOrGroupId = adminUser.Id),
+    new GroupMember(GroupId = crmAnalyticsGroupId, UserOrGroupId = qaUser.Id)
+};
 Database.insert(gMembers, false);
 
 // Assign permission set(s)
 PermissionSetService service = PermissionSetService.getInstance();
-service.assign(adminUser.Id, Sets.of('EinsteinAnalyticsPlusAdmin', 'CrmAnalyticsAdmin', 'CrmAnalyticsReadOnlyAccess'));
-service.assign(qaUser.Id, Sets.of('EinsteinAnalyticsPlusUser'));
-service.assign(analyticsIntegrationUser.Id, Sets.of('CrmAnalyticsReadOnlyAccess'));
+service.assign(
+    adminUser.Id,
+    Sets.of(
+        Constants.PermissionSets.EinsteinAnalyticsPlusAdmin.Name,
+        Constants.PermissionSets.CrmAnalyticsAdmin.Name,
+        Constants.PermissionSets.CrmAnalyticsReadOnlyAccess.Name
+    )
+);
+service.assign(qaUser.Id, Sets.of(Constants.PermissionSets.EinsteinAnalyticsPlusUser.Name));
+service.assign(analyticsIntegrationUser.Id, Sets.of(Constants.PermissionSets.CrmAnalyticsReadOnlyAccess.Name));

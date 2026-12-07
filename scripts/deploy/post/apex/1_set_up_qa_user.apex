@@ -10,25 +10,28 @@ if (foundUsers.isEmpty()) {
 User qaUser = foundUsers[0];
 
 // Switch to custom profile + update QA user details;
-UserRole qaUserRole = [SELECT Id FROM UserRole WHERE DeveloperName = 'DX_User' LIMIT 1][0];
 update new User(
     Id = qaUser.Id,
     FirstName = 'Bugsy',
     LastName = 'Hunter 🐞',
-    UserRoleId = qaUserRole.Id,
-    Profile = new Profile(Name = 'Minlopro User'),
+    UserRoleId = Constants.Roles.DX_User.Id,
+    ProfileId = Constants.Profiles.MinloproUser.Id,
     UserPermissionsKnowledgeUser = true,
     UserPreferencesUserDebugModePref = true,
     UserPermissionsSupportUser = true // Enables 'Service Cloud User' flag
 );
 
 // Add user to public groups;
+List<Id> groupIds = new List<Id>{ Constants.Groups.OrgUsers.Id, Constants.Groups.LogsViewers.Id };
 List<GroupMember> gMembers = new List<GroupMember>();
-for (Group targetGroup : [SELECT Id FROM Group WHERE DeveloperName IN ('OrgUsers', 'LogsViewers')]) {
-    gMembers.add(new GroupMember(GroupId = targetGroup.Id, UserOrGroupId = qaUser.Id));
+for (Id groupId : groupIds) {
+    gMembers.add(new GroupMember(GroupId = groupId, UserOrGroupId = qaUser.Id));
 }
 Database.insert(gMembers, false);
 
 // Assign PSG intended for internal users;
 PermissionSetService service = PermissionSetService.getInstance();
-service.assign(qaUser.Id, Sets.of('Minlopro_PSG_InternalUser', 'Minlopro_PSG_DigExUser'));
+service.assign(
+    qaUser.Id,
+    Sets.of(Constants.PermissionSets.Minlopro_PSG_InternalUser.Name, Constants.PermissionSets.Minlopro_PSG_DigExUser.Name)
+);

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Custom permission set adapted for Informatica Cloud integration user only.</description>
+    <description>Core integration user permission set.</description>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>Informatica Cloud Integration User</label>
+    <label>Minlopro Integration User</label>
     <license>SalesforceAPIIntegrationPsl</license>
     <objectPermissions>
         <allowCreate>false</allowCreate>
@@ -24,4 +24,8 @@
         <viewAllFields>true</viewAllFields>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>UseAnyApiAuth</name>
+    </userPermissions>
 </PermissionSet>

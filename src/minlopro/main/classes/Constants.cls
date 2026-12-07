@@ -44,6 +44,34 @@ public inherited sharing class Constants {
         private set;
     }
 
+    public static Constants.Profiles Profiles {
+        get {
+            return Profiles == null ? (Profiles = new Constants.Profiles()) : Profiles;
+        }
+        private set;
+    }
+
+    public static Constants.Roles Roles {
+        get {
+            return Roles == null ? (Roles = new Constants.Roles()) : Roles;
+        }
+        private set;
+    }
+
+    public static Constants.Groups Groups {
+        get {
+            return Groups == null ? (Groups = new Constants.Groups()) : Groups;
+        }
+        private set;
+    }
+
+    public static Constants.PermissionSets PermissionSets {
+        get {
+            return PermissionSets == null ? (PermissionSets = new Constants.PermissionSets()) : PermissionSets;
+        }
+        private set;
+    }
+
     // Class definitions;
 
     public class Org {
@@ -117,6 +145,168 @@ public inherited sharing class Constants {
                 return this.Predefined;
             }
             private set;
+        }
+    }
+
+    public class Profiles {
+        public Profile MinloproUser {
+            get {
+                return this.byName.get('Minlopro User');
+            }
+        }
+        public Profile MinloproIntegrationApiOnly {
+            get {
+                return this.byName.get('Minlopro Integration API Only');
+            }
+        }
+        public Profile SystemAdministrator {
+            get {
+                return this.byName.get('System Administrator');
+            }
+        }
+        public Profile DigEx {
+            get {
+                return this.byName.get('DigEx Profile');
+            }
+        }
+        public Profile AnalyticsCloudIntegrationUser {
+            get {
+                return this.byName.get('Analytics Cloud Integration User');
+            }
+        }
+
+        private final Map<String, Profile> byName = new Map<String, Profile>();
+
+        private Profiles() {
+            for (Profile p : [SELECT Id, Name, UserLicense.Name FROM Profile]) {
+                this.byName.put(p.Name, p);
+            }
+        }
+    }
+
+    public class Roles {
+        public UserRole DX_Admin {
+            get {
+                return this.byDeveloperName.get('DX_Admin');
+            }
+        }
+        public UserRole DX_User {
+            get {
+                return this.byDeveloperName.get('DX_User');
+            }
+        }
+
+        private final Map<String, UserRole> byDeveloperName = new Map<String, UserRole>();
+
+        private Roles() {
+            for (UserRole r : [SELECT Id, DeveloperName FROM UserRole]) {
+                this.byDeveloperName.put(r.DeveloperName, r);
+            }
+        }
+    }
+
+    public class Groups {
+        public Group OrgAdmins {
+            get {
+                return this.byDeveloperName.get('OrgAdmins');
+            }
+        }
+        public Group OrgUsers {
+            get {
+                return this.byDeveloperName.get('OrgUsers');
+            }
+        }
+        public Group LogsViewers {
+            get {
+                return this.byDeveloperName.get('LogsViewers');
+            }
+        }
+        public Group HumanResources {
+            get {
+                return this.byDeveloperName.get('HumanResources');
+            }
+        }
+        public Group CrmAnalyticsUsers {
+            get {
+                return this.byDeveloperName.get('CrmAnalyticsUsers');
+            }
+        }
+
+        private final Map<String, Group> byDeveloperName = new Map<String, Group>();
+
+        private Groups() {
+            for (Group g : [SELECT Id, DeveloperName FROM Group]) {
+                this.byDeveloperName.put(g.DeveloperName, g);
+            }
+        }
+    }
+
+    public class PermissionSets {
+        // Covers both standalone Permission Sets and Permission Set Groups - PermissionSetService
+        // resolves both uniformly by querying PermissionSet and reading PermissionSetGroupId, so a
+        // PSG's row here is a PermissionSet too; callers use .Name with PermissionSetService.assign();
+        public PermissionSet Minlopro_PSG_Admin {
+            get {
+                return this.byName.get('Minlopro_PSG_Admin');
+            }
+        }
+        public PermissionSet Minlopro_PSG_InternalUser {
+            get {
+                return this.byName.get('Minlopro_PSG_InternalUser');
+            }
+        }
+        public PermissionSet Minlopro_PSG_DigExUser {
+            get {
+                return this.byName.get('Minlopro_PSG_DigExUser');
+            }
+        }
+        public PermissionSet MinloproIntegrationUser {
+            get {
+                return this.byName.get('MinloproIntegrationUser');
+            }
+        }
+        public PermissionSet MinloproIntegrationUserExtended {
+            get {
+                return this.byName.get('MinloproIntegrationUserExtended');
+            }
+        }
+        public PermissionSet Minlopro_DigExGuestUser {
+            get {
+                return this.byName.get('Minlopro_DigExGuestUser');
+            }
+        }
+        public PermissionSet Minlopro_ForceComSite {
+            get {
+                return this.byName.get('Minlopro_ForceComSite');
+            }
+        }
+        public PermissionSet EinsteinAnalyticsPlusAdmin {
+            get {
+                return this.byName.get('EinsteinAnalyticsPlusAdmin');
+            }
+        }
+        public PermissionSet CrmAnalyticsAdmin {
+            get {
+                return this.byName.get('CrmAnalyticsAdmin');
+            }
+        }
+        public PermissionSet CrmAnalyticsReadOnlyAccess {
+            get {
+                return this.byName.get('CrmAnalyticsReadOnlyAccess');
+            }
+        }
+        public PermissionSet EinsteinAnalyticsPlusUser {
+            get {
+                return this.byName.get('EinsteinAnalyticsPlusUser');
+            }
+        }
+
+        private final Map<String, PermissionSet> byName = new Map<String, PermissionSet>();
+
+        private PermissionSets() {
+            for (PermissionSet ps : [SELECT Id, Name FROM PermissionSet LIMIT 1000]) {
+                this.byName.put(ps.Name, ps);
+            }
         }
     }
 }

@@ -62,7 +62,7 @@
     </formulas>
     <interviewLabel>Minlopro - DigEx - Capture Sentiment {!$Flow.CurrentDateTime}</interviewLabel>
     <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
-    <label>Minlopro - DigEx - Capture Sentiment</label>
+    <label>Minlopro - DigEx 😊 - Capture Sentiment</label>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
