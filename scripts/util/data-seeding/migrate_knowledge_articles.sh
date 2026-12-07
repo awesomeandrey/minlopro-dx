@@ -13,7 +13,7 @@ sf apex run --target-org "$TARGET_ORG_ALIAS" --file "scripts/util/apex/delete_al
 
 # Step 2 - migrate KAVs via SFDMU plugin
 mkdir -p "build"
-cp -r "config/data/sfdmu/knowledge-articles-export-config" "build"
+cp -LR "config/data/sfdmu/knowledge-articles-export-config" "build"
 configFolder="build/knowledge-articles-export-config"
 # Use '--simulation' to run a migration process without actually performing any data changes in the Salesforce org
 sf sfdmu run \

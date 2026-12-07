@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "0ca95730-7762-41ff-909d-1e60210e1165",
+    "propertyOverrides" : {
+      "isVisible" : true
+    },
+    "targetId" : "dff8cfff-0eaf-455f-be90-96ba9f3132ed",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_Rich_Content_Editor_1_Component",
+  "id" : "29fcb90a-0187-48de-ba9b-9cff4e9761c5",
+  "type" : "experienceVariation"
+}

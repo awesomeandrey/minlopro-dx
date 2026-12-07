@@ -5,7 +5,7 @@
         <field>Status__c</field>
         <literalValue>New</literalValue>
     </fieldOverrides>
-    <label>Submit for Approval ✔️</label>
+    <label>Submit for Approval (FAP) ✔️</label>
     <optionsCreateFeedItem>false</optionsCreateFeedItem>
     <quickActionLayout>
         <layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle>

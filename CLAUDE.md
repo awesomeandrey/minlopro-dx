@@ -19,7 +19,7 @@ Conventions for Apex, LWC, and Aura are defined in `CODECONVENTIONS.md` — alwa
 ## UI / Visual Design
 
 - Follow SLDS (Salesforce Lightning Design System) v1 for all UI work.
-- For component look and feel, reference the [SLDS2 Starter Kit](https://salesforce-ux.github.io/design-system-2-starter-kit/#/app) — it shows styled UI representations of common SLDS elements.
+- For component look and feel, reference the [SLDS Starter Kit for LWC](https://salesforce-ux.github.io/slds-starter-kit-lwc/#/app) — it shows styled UI representations of common SLDS elements.
 
 ## Common Commands
 
@@ -37,4 +37,5 @@ When a new feature request arrives, always suggest switching to plan mode and as
 ## Other Notes
 
 - Git: `develop` is the main integration branch; feature branches target it via PR. PR validation gates formatting, Jest tests, shell linting, and a dry-run deploy.
+- Claude in CI: `.github/workflows/claude-review-pull-request.yml` posts an advisory, Salesforce-aware code review on every non-draft PR into `develop` that touches `src/` or `scripts/`; `.github/workflows/claude-code.yml` responds to `@claude` mentions in PR comments and may push adjustments to the PR branch. Both authenticate with the `CLAUDE_CODE_OAUTH_TOKEN` repository secret and never touch a Salesforce org. Neither is a merge gate.
 - Environment variables: `.env` supplies values substituted into metadata at deploy time via the `replacements` block in `sfdx-project.json` (e.g. `${SF_ADMIN_EMAIL}`, `${SF_INSTANCE_URL}`, `${SF_SITE_DOMAIN_NAME}`). `src:push` loads `.env` automatically via `dotenv-cli`.

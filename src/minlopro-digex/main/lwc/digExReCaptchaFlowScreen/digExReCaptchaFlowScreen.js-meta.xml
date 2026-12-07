@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <description>Blocks screen navigation until the reCAPTCHA challenge is verified.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>DigEx reCAPTCHA Form</masterLabel>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+</LightningComponentBundle>

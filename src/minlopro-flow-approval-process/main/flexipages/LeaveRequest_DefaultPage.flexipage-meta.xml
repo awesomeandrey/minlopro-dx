@@ -7,7 +7,7 @@
                     <name>actionNames</name>
                     <valueList>
                         <valueListItems>
-                            <value>Edit</value>
+                            <value>Submit</value>
                         </valueListItems>
                         <valueListItems>
                             <value>LeaveRequest__c.SubmitForApproval</value>
@@ -18,6 +18,9 @@
                                     <rightValue>Draft</rightValue>
                                 </criteria>
                             </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
                             <value>Delete</value>

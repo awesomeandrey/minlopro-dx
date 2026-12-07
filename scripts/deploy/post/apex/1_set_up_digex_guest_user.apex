@@ -12,5 +12,7 @@ if (sitesList.isEmpty()) {
 }
 final User guestUser = sitesList[0].GuestUser;
 
+update new User(Id = guestUser.Id, FirstName = 'Anon', LastName = 'Ymous 🕶️');
+
 PermissionSetService service = PermissionSetService.getInstance();
 service.assign(guestUser.Id, Sets.of('Minlopro_DigExGuestUser', 'Minlopro_PSG_DigExUser'));

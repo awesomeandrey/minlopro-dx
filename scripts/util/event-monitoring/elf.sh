@@ -253,7 +253,7 @@ case "$MODE" in
 
     reset_elf_folder
 
-    echo "$LOG_FILES_AS_JSON" | jq -c '.result.records[]' | while read -r elf_sobject_json; do
+    while read -r elf_sobject_json; do
 
       progress_bar "$PROGRESS_COUNTER" "$LOG_FILES_SIZE"
 
@@ -264,7 +264,7 @@ case "$MODE" in
       progress_bar "$PROGRESS_COUNTER" "$LOG_FILES_SIZE" "Raw $raw_elf_size"
 
       ((PROGRESS_COUNTER++))
-    done
+    done < <(echo "$LOG_FILES_AS_JSON" | jq -c '.result.records[]')
 
     echo
     ;;
@@ -276,7 +276,7 @@ case "$MODE" in
 
     reset_elf_folder
 
-    echo "$LOG_FILES_AS_JSON" | jq -c '.result.records[]' | while read -r elf_sobject_json; do
+    while read -r elf_sobject_json; do
       csv_filename="$(compose_elf_filename "$elf_sobject_json")"
 
       progress_bar "$PROGRESS_COUNTER" "$LOG_FILES_SIZE"
@@ -292,7 +292,7 @@ case "$MODE" in
       reset_elf_folder
 
       ((PROGRESS_COUNTER++))
-    done
+    done < <(echo "$LOG_FILES_AS_JSON" | jq -c '.result.records[]')
 
     update_insights_external_data_record
     ;;
