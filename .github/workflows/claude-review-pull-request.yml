@@ -1,0 +1,99 @@
+name: Claude Code Review 🤖
+
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, ready_for_review ]
+    branches:
+      - develop
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'sfdx-project.json'
+      - 'package.json'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  claude-review:
+    # Draft PRs are skipped; marking one 'ready_for_review' triggers the review.
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      actions: read # Allows Claude to read CI results on the PR
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so Claude can diff against the base branch
+          fetch-depth: 0
+      - name: "Prepare Claude Hook Log Directory 📁"
+        # '.claude/settings.json' is tracked but '.claude/hook-logs/' is gitignored,
+        # so the hooks would fail on every tool call without this directory.
+        run: mkdir -p .claude/hook-logs
+      - name: "Run Claude Code Review 🤖"
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Renders a live tracking comment with progress checkboxes
+          track_progress: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            You are reviewing a pull request in a Salesforce DX project. Read CLAUDE.md and
+            CODECONVENTIONS.md in the repository root first — they are the authority on this
+            project's conventions, and your review must be grounded in them.
+
+            Review ONLY the changes in this PR (`git diff origin/${{ github.base_ref }}...HEAD`).
+            Focus on:
+
+            1. **Apex correctness & scale**
+               - SOQL or DML inside loops; missing bulkification (code that assumes a single record)
+               - Governor limit exposure: unbounded queries, missing LIMIT, recursive trigger risk
+               - CRUD/FLS enforcement; `with sharing` / `without sharing` / `inherited sharing`
+                 declared deliberately
+               - Hardcoded record IDs, usernames, emails, profile names or URLs
+               - Exception handling that swallows errors silently
+
+            2. **Apex tests**
+               - New or changed logic covered by meaningful assertions, not just coverage padding
+               - Bulk scenario (200+ records), negative paths, `@isTest(SeeAllData=false)`
+               - Test data built via a factory rather than inline duplication
+
+            3. **LWC / Aura**
+               - A custom component built where a standard `lightning-*` base component would do
+               - SLDS v1 compliance; no hardcoded styling that should be an SLDS utility class
+               - Wire adapters vs imperative Apex used appropriately; errors surfaced to the user
+               - Accessibility: labels, ARIA, keyboard reachability
+
+            4. **Declarative metadata**
+               - Every new flow / custom object / custom field carries a meaningful `description`
+               - API versions consistent with `sourceApiVersion` in sfdx-project.json
+               - Metadata placed in the right `src/` package directory, and that package's README
+                 still describes its contents accurately
+
+            5. **Security & secrets**
+               - Credentials or keys that should come from the `.env` + `replacements` substitution
+                 mechanism instead of being committed
+               - Guest/Experience Site exposure: new public Apex, sites, or sharing changes
+
+            Do NOT report issues already covered by CI: Prettier formatting, Jest failures,
+            shellcheck findings, or Salesforce Code Analyzer rule violations. Those have their own
+            jobs in validate-pull-request.yml.
+
+            Use inline comments (mcp__github_inline_comment__create_inline_comment) for specific,
+            actionable, line-anchored findings. Post ONE top-level summary comment covering the
+            overall shape of the change and anything not tied to a single line.
+
+            Be concise and specific. If the PR looks good, say so briefly rather than inventing
+            findings. Prefix anything speculative with "Nit:" or "Consider:" so the maintainer can
+            tell confident findings from suggestions.
+          claude_args: |
+            --model claude-sonnet-5
+            --allowedTools "Read,Grep,Glob,mcp__github_inline_comment__create_inline_comment,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh api:*),Bash(git diff:*),Bash(git log:*),Bash(git fetch:*)"
