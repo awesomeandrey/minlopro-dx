@@ -26,7 +26,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "npm run prettier:write 2>/dev/null || true",
+                        "command": "npx pretty-quick 2>/dev/null || true",
                         "statusMessage": "Formatting changed files with Prettier..."
                     }
                 ]

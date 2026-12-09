@@ -9,7 +9,6 @@
     },
     "description": "Minlopro DX",
     "scripts": {
-        "prettier:write": "bash ./scripts/util/miscellaneous/prettify_working_directory_files.sh",
         "prettier:src:write": "prettier --write \"src/**\"",
         "prettier:src:check": "prettier --check \"src/**\"",
         "jest": "sfdx-lwc-jest -- --reporters=default --reporters=jest-junit",
@@ -23,6 +22,7 @@
         "sf:code-analyzer:run": "bash ./scripts/deploy/validations/run_code_analyzer.sh",
         "src:deploy": "bash ./scripts/deploy/deploy.sh $(bash ./scripts/util/get_target_org_alias.sh) 'hard'",
         "src:deploy:check": "bash ./scripts/deploy/deploy.sh $(bash ./scripts/util/get_target_org_alias.sh) 'dry-run'",
+        "presrc:push": "pretty-quick",
         "src:push": "dotenv -e '.env' -- sf project deploy start --verbose --ignore-conflicts --ignore-warnings --wait 10",
         "src:pull": "sf project retrieve start --ignore-conflicts --wait 10",
         "src:pull:preview": "sf project retrieve preview",
@@ -36,24 +36,25 @@
     "dependencies": {
         "@prettier/plugin-xml": "^2.0.1",
         "@salesforce/sfdx-lwc-jest": "^7.1.2",
-        "@salesforce/wire-service-jest-util": "^4.1.5",
-        "clean-css-cli": "^5.6.3",
         "cowsay": "^1.6.0",
-        "crypto-js": "^4.2.0",
         "dotenv-cli": "^7.3.0",
         "flush-promises": "^1.0.2",
         "jest": "^29.7.0",
         "jest-junit": "^16.0.0",
-        "jest-unit": "^0.0.2",
-        "jsonwebtoken": "^9.0.2",
         "prettier": "^3.5.1",
         "prettier-plugin-apex": "^2.2.4",
-        "prettier-plugin-sql": "^0.18.1",
-        "xml2js": "^0.6.2"
+        "prettier-plugin-sql": "^0.18.1"
     },
     "devDependencies": {
         "@anthropic-ai/claude-code": "^2.0.65",
         "@salesforce-ux/slds-linter": "^1.0.2",
-        "@salesforce/mcp": "^0.5.0"
+        "@salesforce/mcp": "^0.5.0",
+        "@salesforce/wire-service-jest-util": "^4.1.5",
+        "clean-css-cli": "^5.6.3",
+        "crypto-js": "^4.2.0",
+        "jest-unit": "^0.0.2",
+        "jsonwebtoken": "^9.0.2",
+        "pretty-quick": "^4.2.2",
+        "xml2js": "^0.6.2"
     }
 }
