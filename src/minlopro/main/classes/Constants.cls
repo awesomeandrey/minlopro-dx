@@ -75,7 +75,8 @@ public inherited sharing class Constants {
     // Class definitions;
 
     public class Org {
-        public final String ApiVersion = '63.0';
+        public final String ApiVersion = 'v67.0';
+        public final String ApiVersionLatest = 'latest';
     }
 
     public class NamedCredential {

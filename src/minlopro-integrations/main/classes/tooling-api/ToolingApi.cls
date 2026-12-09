@@ -28,7 +28,7 @@ public inherited sharing class ToolingApi {
         HttpRequest req = new HttpRequest();
         req.setEndpoint(
             String.format(
-                'callout:{0}/services/data/v{1}/tooling/query?q={2}',
+                'callout:{0}/services/data/{1}/tooling/query?q={2}',
                 Lists.of(Constants.NamedCredential.Loopback, Constants.Org.ApiVersion, encodedSoqlQuery)
             )
         );

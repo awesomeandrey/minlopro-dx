@@ -1,33 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>InformaticaCloud</members>
-        <name>ExternalClientApplication</name>
-    </types>
-    <types>
-        <members>InformaticaCloud_plcy</members>
-        <name>ExtlClntAppConfigurablePolicies</name>
-    </types>
-    <types>
-        <members>InformaticaCloud_glbloauth</members>
-        <name>ExtlClntAppGlobalOauthSettings</name>
-    </types>
-    <types>
-        <members>InformaticaCloud_oauthPlcy</members>
-        <name>ExtlClntAppOauthConfigurablePolicies</name>
-    </types>
-    <types>
-        <members>InformaticaCloud_oauth</members>
-        <name>ExtlClntAppOauthSettings</name>
-    </types>
-    <types>
-        <members>InformaticaCloudIntegrationUser</members>
-        <members>InformaticaCloudIntegrationUserExt</members>
-        <name>PermissionSet</name>
-    </types>
-    <types>
-        <members>Informatica Cloud Integration User</members>
-        <name>Profile</name>
+        <members>NamedCredentialsPlayground</members>
+        <name>ApexClass</name>
     </types>
     <version>67.0</version>
 </Package>

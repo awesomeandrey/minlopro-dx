@@ -12,6 +12,8 @@ User intUser = foundUsers[0];
 // Switch to custom profile + update Integration user details;
 update new User(
     Id = intUser.Id,
+    FirstName = 'Bit',
+    LastName = 'Shifter 🔌',
     UserRoleId = Constants.Roles.DX_Admin.Id,
     ProfileId = Constants.Profiles.MinloproIntegrationApiOnly.Id
 );

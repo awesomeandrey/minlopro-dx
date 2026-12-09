@@ -219,7 +219,7 @@ global class MinloproContactsConnection extends DataSource.Connection {
         Logger.debug(soqlQuery);
         String encodedQuery = EncodingUtil.urlEncode(soqlQuery, 'UTF-8');
         String endpoint = String.format(
-            'callout:{0}/services/data/v{1}/query?q={2}',
+            'callout:{0}/services/data/{1}/query?q={2}',
             Lists.of(Constants.NamedCredential.Loopback, Constants.Org.ApiVersion, encodedQuery)
         );
         Logger.debug(endpoint);
