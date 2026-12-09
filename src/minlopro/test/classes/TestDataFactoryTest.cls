@@ -1,13 +1,13 @@
+@SuppressWarnings('PMD')
 @IsTest
 private class TestDataFactoryTest {
     @IsTest
-    static void testCreateAdmin() {
-        Profile adminProfile = TestDataFactory.selectSystemAdminProfile();
+    static void testCreateUsers() {
         User adminUser = TestDataFactory.createAdmin();
         // Assert that the user has been correctly set up;
         Assert.isNotNull(adminUser.Id);
         Assert.isNotNull(adminUser.UserRoleId);
-        Assert.areEqual(adminProfile.Id, adminUser.ProfileId);
+        Assert.areEqual(Constants.Profiles.SystemAdministrator.Id, adminUser.ProfileId);
         Assert.isNotNull(adminUser.Username);
         // Verify that Admin user was added to corresponding Public Group;
         List<GroupMember> membership = [SELECT Id FROM GroupMember WHERE UserOrGroupId = :adminUser.Id];
@@ -15,6 +15,16 @@ private class TestDataFactoryTest {
         // Verify that Admin user was assigned valid PSGs / permission sets;
         List<PermissionSetAssignment> assignments = [SELECT Id FROM PermissionSetAssignment WHERE AssigneeId = :adminUser.Id];
         Assert.isFalse(assignments.isEmpty(), 'Admin user was not assigned any PSGs / permission sets.');
+
+        // Create every other user type and verify each one's Profile matches the one centralized on Constants;
+        User regularUser = TestDataFactory.createRegularUser();
+        Assert.areEqual(Constants.Profiles.MinloproUser.Id, regularUser.ProfileId);
+
+        User digExGuestUser = TestDataFactory.createDigExGuestUser();
+        Assert.areEqual(Constants.Profiles.DigEx.Id, digExGuestUser.ProfileId);
+
+        User integrationUser = TestDataFactory.createIntegrationUser();
+        Assert.areEqual(Constants.Profiles.MinloproIntegrationApiOnly.Id, integrationUser.ProfileId);
     }
 
     @IsTest

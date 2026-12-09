@@ -1,10 +1,9 @@
 # Push Metadata to Scratch Org
 
-Deploy local source changes to the connected Salesforce scratch org by formatting code and pushing metadata.
+Deploy local source changes to the connected Salesforce scratch org.
 
 ## Steps
 
-1. **Format** — Run `npm run prettier:write` to apply Prettier formatting to all changed files.
-2. **Push** — Run `npm run src:push` to deploy the source to the default scratch org.
+1. **Push** — Run `npm run src:push` to deploy the source to the default scratch org. This automatically formats changed files with Prettier first, via the `presrc:push` npm pre-hook (which runs `pretty-quick` directly) — no separate format step is needed.
 
-Run these sequentially; do not push if formatting fails.
+Do not retry the push if the automatic formatting step fails.

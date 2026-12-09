@@ -25,7 +25,7 @@ Conventions for Apex, LWC, and Aura are defined in `CODECONVENTIONS.md` — alwa
 
 Scripts are defined in `package.json`. Key ones:
 
-- Deploying metadata to a scratch/target org: use the `/push-metadata-to-scratch-org` skill (don't call `sf project deploy` manually).
+- Deploying metadata to a scratch/target org: use the `/push-metadata-to-scratch-org` skill (don't call `sf project deploy` manually). Prettier formatting of changed files runs automatically before the push via an npm pre-hook (`presrc:push`, running `pretty-quick` directly) — no separate manual format step.
 - Other npm scripts (formatting, tests, manifests, code analysis) — see `package.json` directly for the full, current list.
 
 The `scripts/` directory (`scripts/util/`, `scripts/deploy/`, `scripts/automations/`) contains the bash/CI scripts backing these commands — treat it as the knowledge base for how a given command actually works.

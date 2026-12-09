@@ -3,15 +3,17 @@ public without sharing class ScriptWorker {
         final Id adminUserId = UserInfo.getUserId();
 
         // Assign PSGs
-        Set<String> psOrPsgNames = new Set<String>{ 'Minlopro_PSG_Admin', 'Minlopro_PSG_DigExUser' };
+        Set<String> psOrPsgNames = new Set<String>{
+            Constants.PermissionSets.Minlopro_PSG_Admin.Name,
+            Constants.PermissionSets.Minlopro_PSG_DigExUser.Name
+        };
         PermissionSetService service = PermissionSetService.getInstance();
         service.assign(adminUserId, psOrPsgNames);
 
         // Customize Admin user settings
-        UserRole adminRole = [SELECT Id FROM UserRole WHERE DeveloperName = 'DX_Admin' LIMIT 1][0];
         update new User(
             Id = adminUserId,
-            UserRoleId = adminRole.Id,
+            UserRoleId = Constants.Roles.DX_Admin.Id,
             FirstName = 'Root',
             LastName = 'Admiral 👨🏻‍💻',
             Title = 'Administrator',
@@ -40,13 +42,15 @@ public without sharing class ScriptWorker {
         ][0];
 
         // Add user to public groups
+        List<Id> groupIds = new List<Id>{
+            Constants.Groups.OrgAdmins.Id,
+            Constants.Groups.OrgUsers.Id,
+            Constants.Groups.LogsViewers.Id,
+            Constants.Groups.HumanResources.Id
+        };
         List<GroupMember> gMembers = new List<GroupMember>();
-        for (Group targetGroup : [
-            SELECT Id
-            FROM Group
-            WHERE DeveloperName IN ('OrgAdmins', 'OrgUsers', 'LogsViewers', 'HumanResources')
-        ]) {
-            gMembers.add(new GroupMember(GroupId = targetGroup.Id, UserOrGroupId = adminUserId));
+        for (Id groupId : groupIds) {
+            gMembers.add(new GroupMember(GroupId = groupId, UserOrGroupId = adminUserId));
         }
         Database.insert(gMembers, false);
 

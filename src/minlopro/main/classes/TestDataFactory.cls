@@ -11,16 +11,9 @@ public class TestDataFactory {
         }
     }
 
-    private final static Map<String, Profile> PROFILES_BY_NAME = new Map<String, Profile>();
     private final static Map<String, CurrencyType> CURRENCY_TYPES_BY_CODE = new Map<String, CurrencyType>();
-    private final static Map<TestDataFactory.PublicGroup, Group> PUBLIC_GROUPS_BY_NAME = new Map<TestDataFactory.PublicGroup, Group>();
-    private final static Map<TestDataFactory.Role, UserRole> ROLES_BY_NAME = new Map<TestDataFactory.Role, UserRole>();
 
     static {
-        // Select org profiles;
-        for (Profile profileRecord : [SELECT Id, Name FROM Profile]) {
-            PROFILES_BY_NAME.put(profileRecord.Name, profileRecord);
-        }
         // Select currency types;
         for (CurrencyType cType : [
             SELECT IsoCode, ConversionRate, IsCorporate, DecimalPlaces, IsActive
@@ -29,32 +22,21 @@ public class TestDataFactory {
         ]) {
             CURRENCY_TYPES_BY_CODE.put(cType.IsoCode, cType);
         }
-        // Select public groups;
-        List<String> groupNames = new List<String>{ PublicGroup.OrgAdmins.name(), PublicGroup.OrgUsers.name() };
-        for (Group groupItem : [SELECT Id, DeveloperName, Name FROM Group WHERE DeveloperName IN :groupNames]) {
-            PUBLIC_GROUPS_BY_NAME.put(PublicGroup.valueOf(groupItem.DeveloperName), groupItem);
-        }
-        // Select roles;
-        List<String> roleNames = new List<String>{ Role.DX_Admin.name(), Role.DX_User.name() };
-        for (UserRole userRoleItem : [SELECT Id, DeveloperName, Name FROM UserRole WHERE DeveloperName IN :roleNames]) {
-            ROLES_BY_NAME.put(Role.valueOf(userRoleItem.DeveloperName), userRoleItem);
-        }
     }
 
     // User Provisioning;
 
     public static User createAdmin() {
-        User adminUser = TestDataFactory.createUser('Admin', 'Minlopro', 'System Administrator');
+        User adminUser = TestDataFactory.createUser('Admin', 'Minlopro', Constants.Profiles.SystemAdministrator.Id);
         // Assign Role;
-        adminUser.UserRoleId = ROLES_BY_NAME.get(Role.DX_Admin).Id;
+        adminUser.UserRoleId = Constants.Roles.DX_Admin.Id;
         // Create user;
         insert adminUser;
         // Add the user to the corresponding Public Group;
-        insert new GroupMember(UserOrGroupId = adminUser.Id, GroupId = PUBLIC_GROUPS_BY_NAME.get(PublicGroup.OrgAdmins).Id);
+        insert new GroupMember(UserOrGroupId = adminUser.Id, GroupId = Constants.Groups.OrgAdmins.Id);
         // Assign PSG to the user;
-        PermissionSetService.getInstance()
-            .enforceAllOrNothing(false)
-            .assign(adminUser.Id, new Set<String>{ PermissionSetOrPSG.Minlopro_PSG_Admin.name() });
+        Set<String> psOrPsgNames = new Set<String>{ Constants.PermissionSets.Minlopro_PSG_Admin.Name };
+        PermissionSetService.getInstance().enforceAllOrNothing(false).assign(adminUser.Id, psOrPsgNames);
         // Log info about user;
         new DebugTableFormatter(
                 Lists.of('Name', 'Profile.Name', 'Profile.UserLicense.Name'),
@@ -66,17 +48,16 @@ public class TestDataFactory {
 
     public static User createRegularUser() {
         String randomUsername = generateRandomString(8);
-        User regularUser = TestDataFactory.createUser('Mike', 'Green-' + randomUsername, 'Minlopro User');
+        User regularUser = TestDataFactory.createUser('Mike', 'Green-' + randomUsername, Constants.Profiles.MinloproUser.Id);
         // Assign Role;
-        regularUser.UserRoleId = ROLES_BY_NAME.get(Role.DX_User).Id;
+        regularUser.UserRoleId = Constants.Roles.DX_User.Id;
         // Create user;
         insert regularUser;
         // Add the user to the corresponding Public Group;
-        insert new GroupMember(UserOrGroupId = regularUser.Id, GroupId = PUBLIC_GROUPS_BY_NAME.get(PublicGroup.OrgUsers).Id);
+        insert new GroupMember(UserOrGroupId = regularUser.Id, GroupId = Constants.Groups.OrgUsers.Id);
         // Assign PSG to the user;
-        PermissionSetService.getInstance()
-            .enforceAllOrNothing(false)
-            .assign(regularUser.Id, new Set<String>{ PermissionSetOrPSG.Minlopro_PSG_InternalUser.name() });
+        Set<String> psOrPsgNames = new Set<String>{ Constants.PermissionSets.Minlopro_PSG_InternalUser.Name };
+        PermissionSetService.getInstance().enforceAllOrNothing(false).assign(regularUser.Id, psOrPsgNames);
         // Log info about user;
         new DebugTableFormatter(
                 Lists.of('Name', 'Profile.Name', 'Profile.UserLicense.Name'),
@@ -88,13 +69,12 @@ public class TestDataFactory {
 
     public static User createDigExGuestUser() {
         String randomUsername = generateRandomString(8);
-        User guestUser = TestDataFactory.createUser('Guest', 'DigEx-' + randomUsername, 'DigEx Profile');
+        User guestUser = TestDataFactory.createUser('Guest', 'DigEx-' + randomUsername, Constants.Profiles.DigEx.Id);
         // Create user;
         insert guestUser;
         // Assign PSG to the user;
-        PermissionSetService.getInstance()
-            .enforceAllOrNothing(false)
-            .assign(guestUser.Id, new Set<String>{ PermissionSetOrPSG.Minlopro_PSG_DigExUser.name() });
+        Set<String> psOrPsgNames = new Set<String>{ Constants.PermissionSets.Minlopro_PSG_DigExUser.Name };
+        PermissionSetService.getInstance().enforceAllOrNothing(false).assign(guestUser.Id, psOrPsgNames);
         // Log info about user;
         new DebugTableFormatter(
                 Lists.of('Name', 'Profile.Name', 'Profile.UserLicense.Name'),
@@ -104,7 +84,35 @@ public class TestDataFactory {
         return (User) selectAllFieldsById(User.SObjectType, guestUser.Id);
     }
 
-    public static User createUser(String firstName, String lastName, String profileName) {
+    public static User createIntegrationUser() {
+        String randomUsername = generateRandomString(8);
+        User integrationUser = TestDataFactory.createUser(
+            'Connect',
+            'Integration-' + randomUsername,
+            Constants.Profiles.MinloproIntegrationApiOnly.Id
+        );
+        // Assign Role;
+        integrationUser.UserRoleId = Constants.Roles.DX_Admin.Id;
+        // Create user;
+        insert integrationUser;
+        // Add the user to the corresponding Public Group;
+        insert new GroupMember(UserOrGroupId = integrationUser.Id, GroupId = Constants.Groups.OrgUsers.Id);
+        // Assign PSs to the user;
+        Set<String> psOrPsgNames = Sets.of(
+            Constants.PermissionSets.MinloproIntegrationUser.Name,
+            Constants.PermissionSets.MinloproIntegrationUserExtended.Name
+        );
+        PermissionSetService.getInstance().enforceAllOrNothing(false).assign(integrationUser.Id, psOrPsgNames);
+        // Log info about user;
+        new DebugTableFormatter(
+                Lists.of('Name', 'Profile.Name', 'Profile.UserLicense.Name'),
+                [SELECT Id, Name, Profile.Name, Profile.UserLicense.Name FROM User WHERE Id = :integrationUser.Id]
+            )
+            .log('> Test Integration User');
+        return (User) selectAllFieldsById(User.SObjectType, integrationUser.Id);
+    }
+
+    public static User createUser(String firstName, String lastName, Id profileId) {
         final Integer USERNAME_LENGTH = 5;
         String username = generateRandomString(USERNAME_LENGTH);
         String orgId = UserInfo.getOrganizationId();
@@ -118,7 +126,7 @@ public class TestDataFactory {
             LocaleSidKey = 'en_US',
             MobilePhone = generateRandomPhone(),
             Phone = generateRandomPhone(),
-            Profile = new Profile(Name = profileName), // named lookup population;
+            ProfileId = profileId,
             Street = '12345 Test Street',
             TimeZoneSidKey = 'America/Los_Angeles',
             Username = username + '@test' + orgId + '.com'
@@ -250,11 +258,11 @@ public class TestDataFactory {
     // Utility Methods;
 
     public static Profile selectSystemAdminProfile() {
-        return PROFILES_BY_NAME.get('System Administrator');
+        return Constants.Profiles.SystemAdministrator;
     }
 
     public static Profile selectMinloproUserProfile() {
-        return PROFILES_BY_NAME.get('Minlopro User');
+        return Constants.Profiles.MinloproUser;
     }
 
     public static String generateRandomString(Integer stringLength) {
@@ -319,21 +327,5 @@ public class TestDataFactory {
                 new List<String>{ String.join(readableFieldNames, ','), objType.toString() }
             )
         );
-    }
-
-    public enum PublicGroup {
-        OrgAdmins,
-        OrgUsers
-    }
-
-    public enum Role {
-        DX_Admin,
-        DX_User
-    }
-
-    public enum PermissionSetOrPSG {
-        Minlopro_PSG_Admin,
-        Minlopro_PSG_InternalUser,
-        Minlopro_PSG_DigExUser
     }
 }

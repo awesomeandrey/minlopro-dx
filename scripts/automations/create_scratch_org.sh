@@ -57,8 +57,8 @@ npm run sf:manifest:create:full
 # Initiate full deploy to scratch org
 bash ./scripts/deploy/deploy.sh "$SCRATCH_ORG_ALIAS" "hard"
 
-# Create QA user
-echo "$ADMIN_EMAIL" | bash ./scripts/util/data-seeding/create_qa_user.sh
+# Create QA + Integration users
+bash ./scripts/util/data-seeding/create_org_users.sh "$SCRATCH_ORG_ALIAS" "$ADMIN_EMAIL"
 
 # Run POST-deploy scripts
 echo "$SCRATCH_ORG_ALIAS" | bash ./scripts/deploy/post/run_post.sh

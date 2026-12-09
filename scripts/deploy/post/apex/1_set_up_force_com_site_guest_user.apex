@@ -15,4 +15,4 @@ final User forceComSiteGuestUser = sitesList[0].GuestUser;
 update new User(Id = forceComSiteGuestUser.Id, FirstName = 'Peek', LastName = 'Aboo 👀');
 
 PermissionSetService service = PermissionSetService.getInstance();
-service.assign(forceComSiteGuestUser.Id, Sets.of('Minlopro_ForceComSite'));
+service.assign(forceComSiteGuestUser.Id, Sets.of(Constants.PermissionSets.Minlopro_ForceComSite.Name));
