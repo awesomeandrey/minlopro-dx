@@ -170,6 +170,11 @@ public inherited sharing class Constants {
                 return this.byName.get('DigEx Profile');
             }
         }
+        public Profile DigExPartner {
+            get {
+                return this.byName.get('DigEx Partner');
+            }
+        }
         public Profile AnalyticsCloudIntegrationUser {
             get {
                 return this.byName.get('Analytics Cloud Integration User');

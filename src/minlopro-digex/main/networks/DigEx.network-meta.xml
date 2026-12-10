@@ -63,6 +63,7 @@
         <permissionSet>Minlopro_DigExUser</permissionSet>
         <profile>admin</profile>
         <profile>customer community plus user</profile>
+        <profile>digex partner</profile>
         <profile>minlopro user</profile>
     </networkMemberGroups>
     <networkPageOverrides>

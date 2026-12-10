@@ -27,7 +27,7 @@ global without sharing class MinloproSamlJitHandler implements Auth.SamlJitHandl
             insert userContact;
 
             User digExPartnerUser = userBuilder.composeUser(userContact.Id);
-            insert digExPartnerUser;
+            insert digExPartnerUser; // permission sets / PSGs are assinged as part of flow automation
 
             Logger.debug('New user => {0}', Lists.of(JSON.serialize(digExPartnerUser)));
             return digExPartnerUser;
@@ -168,7 +168,7 @@ global without sharing class MinloproSamlJitHandler implements Auth.SamlJitHandl
 
         public DigExPartnerUserBuilder(RuntimeContext ctx) {
             this.user = new User();
-            this.user.Profile = new Profile(Name = 'DigEx Partner');
+            this.user.ProfileId = Constants.Profiles.DigExPartner.Id;
             this.user.IsActive = true;
             this.user.Department = String.format('Origin = {0}', Lists.of(ctx.samlSsoProvider.MasterLabel));
             this.withFirstName(ctx.getAttribute('User.FirstName'))
