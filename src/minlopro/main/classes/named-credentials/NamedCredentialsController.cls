@@ -43,8 +43,8 @@ public with sharing class NamedCredentialsController {
             HttpRequest req = new HttpRequest();
             String encodedQuery = EncodingUtil.urlEncode('SELECT Id, Name, Owner.Name FROM Account LIMIT 1', 'UTF-8');
             String endpoint = String.format(
-                'callout:{0}/services/data/v{1}/query?q={2}',
-                Lists.of(namedCredentialApiName, Constants.Org.ApiVersion, encodedQuery)
+                'callout:{0}/services/data/{1}/query?q={2}',
+                Lists.of(namedCredentialApiName, Constants.Org.ApiVersionLatest, encodedQuery)
             );
             req.setMethod('GET');
             req.setEndpoint(endpoint);

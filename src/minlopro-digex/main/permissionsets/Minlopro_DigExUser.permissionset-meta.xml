@@ -37,6 +37,10 @@
         <field>Lead.PreferredLanguage__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>Minlopro_DigEx_CaptureSentiment</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <label>Minlopro - DigEx User</label>
     <pageAccesses>

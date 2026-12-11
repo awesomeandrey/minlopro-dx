@@ -1,4 +1,4 @@
-name: Claude PR Chat 💬
+name: Claude Chat 💬
 
 # Interactive mode only — mention '@claude' in a pull request/issue comment, a review comment
 # or a review body to ask a question, request a review, or ask for an adjustment. No 'prompt'
@@ -14,7 +14,7 @@ on:
     types: [ submitted ]
 
 concurrency:
-  group: claude-pr-chat-${{ github.event.issue.number || github.event.pull_request.number }}
+  group: claude-chat-${{ github.event.issue.number || github.event.pull_request.number }}
   # Never cancel an in-flight answer
   cancel-in-progress: false
 

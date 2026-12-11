@@ -75,7 +75,8 @@ public inherited sharing class Constants {
     // Class definitions;
 
     public class Org {
-        public final String ApiVersion = '63.0';
+        public final String ApiVersion = 'v67.0';
+        public final String ApiVersionLatest = 'latest';
     }
 
     public class NamedCredential {
@@ -167,6 +168,11 @@ public inherited sharing class Constants {
         public Profile DigEx {
             get {
                 return this.byName.get('DigEx Profile');
+            }
+        }
+        public Profile DigExPartner {
+            get {
+                return this.byName.get('DigEx Partner');
             }
         }
         public Profile AnalyticsCloudIntegrationUser {

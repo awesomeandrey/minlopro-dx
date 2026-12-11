@@ -21,6 +21,10 @@ Conventions for Apex, LWC, and Aura are defined in `CODECONVENTIONS.md` — alwa
 - Follow SLDS (Salesforce Lightning Design System) v1 for all UI work.
 - For component look and feel, reference the [SLDS Starter Kit for LWC](https://salesforce-ux.github.io/slds-starter-kit-lwc/#/app) — it shows styled UI representations of common SLDS elements.
 
+## Documentation Style
+
+When generating documentation content (READMEs, package `README.md` files, etc.), make it engaging by adding relevant emojis on headers and key terms — but don't bloat the text with them; use sparingly, not on every line.
+
 ## Common Commands
 
 Scripts are defined in `package.json`. Key ones:
@@ -37,5 +41,5 @@ When a new feature request arrives, always suggest switching to plan mode and as
 ## Other Notes
 
 - Git: `develop` is the main integration branch; feature branches target it via PR. PR validation gates formatting, Jest tests, shell linting, and a dry-run deploy.
-- Claude in CI: `.github/workflows/claude-pr-chat.yml` is the only Claude automation — it responds to `@claude` mentions in PR/issue comments, review comments, or review bodies, grounding answers and review requests in CLAUDE.md/CODECONVENTIONS.md plus a Salesforce-specific checklist, and may push adjustments to the PR branch. There is no automatic-review workflow; Claude only acts when tagged. Authenticates with the `CLAUDE_CODE_OAUTH_TOKEN` repository secret and never touches a Salesforce org. Not a merge gate.
+- Claude in CI: `.github/workflows/claude.yml` is the only Claude automation — it responds to `@claude` mentions in PR/issue comments, review comments, or review bodies, grounding answers and review requests in CLAUDE.md/CODECONVENTIONS.md plus a Salesforce-specific checklist, and may push adjustments to the PR branch. There is no automatic-review workflow; Claude only acts when tagged. Authenticates with the `CLAUDE_CODE_OAUTH_TOKEN` repository secret and never touches a Salesforce org. Not a merge gate.
 - Environment variables: `.env` supplies values substituted into metadata at deploy time via the `replacements` block in `sfdx-project.json` (e.g. `${SF_ADMIN_EMAIL}`, `${SF_INSTANCE_URL}`, `${SF_SITE_DOMAIN_NAME}`). `src:push` loads `.env` automatically via `dotenv-cli`.
