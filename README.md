@@ -34,8 +34,9 @@ deploying `src/`.
 7. Enable **Single Sign-On**, with **SAML** enabled.
 8. Enable **Multi-Currency**, and add the two additional currencies with their conversion rates.
 9. Enable **User Access Policies** (under User Management).
+10. Turn on **Einstein** (under Setup).
 
-### ✅ Post-Deployment Steps
+### Post-Deployment Steps
 
 1. Enable **Messaging** and activate all **Messaging Channels**.
 2. Publish all **Embedded Service Deployments**.
