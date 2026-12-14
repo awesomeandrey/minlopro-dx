@@ -1,13 +1,9 @@
-// Lookup Integration user by alias;
-final String intUserAlias = 'intuser';
-List<User> foundUsers = [SELECT Id FROM User WHERE Alias = :intUserAlias AND IsActive = TRUE LIMIT 1];
-if (foundUsers.isEmpty()) {
-    System.debug(String.format('\n\n Integration User with [{0}] alias was not found. \n', Lists.of(intUserAlias)));
+// Lookup Integration user via Constants;
+User intUser = Constants.Users.IntUser;
+if (intUser == null) {
+    System.debug('\n\n Integration User was not found. \n');
     return;
 }
-
-// Set up Integration user;
-User intUser = foundUsers[0];
 
 // Switch to custom profile + update Integration user details;
 update new User(
