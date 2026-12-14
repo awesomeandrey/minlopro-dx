@@ -1,4 +1,3 @@
-@SuppressWarnings('PMD')
 public with sharing class NamedCredentialsPlayground {
     public void runAll() {
         for (NamedCredential credential : [
@@ -30,8 +29,12 @@ public with sharing class NamedCredentialsPlayground {
             // Invoke callout and parse response;
             HttpResponse resp = new Http().send(req);
             if (resp.getStatusCode() != 200) {
-                Logger.error('Response Body: {0}', Lists.of(resp.getBody()));
-                throw new IllegalArgumentException('Unsuccessful status code returned: ' + resp.getStatusCode().toString());
+                throw new IllegalArgumentException(
+                    String.format(
+                        'Unsuccessful status code {0} returned. Response Body: {1}',
+                        Lists.of(resp.getStatusCode().toString(), resp.getBody())
+                    )
+                );
             }
             Integer currentCalloutsConsumed = Limits.getCallouts() - totalCalloutsConsumed;
             Logger.debug(
@@ -39,8 +42,7 @@ public with sharing class NamedCredentialsPlayground {
                 Lists.of(namedCredentialApiName, resp.getStatus(), currentCalloutsConsumed.toString())
             );
         } catch (Exception ex) {
-            Logger.error('{0} : FAILED', Lists.of(namedCredentialApiName));
-            Logger.error(ex);
+            Logger.error('{0} : FAILED - {1}', Lists.of(namedCredentialApiName, ex.getMessage()));
         }
     }
 }

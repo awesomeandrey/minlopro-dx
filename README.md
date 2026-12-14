@@ -34,8 +34,9 @@ deploying `src/`.
 7. Enable **Single Sign-On**, with **SAML** enabled.
 8. Enable **Multi-Currency**, and add the two additional currencies with their conversion rates.
 9. Enable **User Access Policies** (under User Management).
+10. Turn on **Einstein** (under Setup).
 
-### ✅ Post-Deployment Steps
+### Post-Deployment Steps
 
 1. Enable **Messaging** and activate all **Messaging Channels**.
 2. Publish all **Embedded Service Deployments**.
@@ -44,7 +45,7 @@ deploying `src/`.
    Provider** records.
 4. Migrate **Knowledge Articles** from the previous org to the new one via a custom script.
 5. Create the **QA** and **INT** users and align their settings via the custom scripts in
-   [`scripts/deploy/post/apex/`](scripts/deploy/post/apex) (`1_set_up_qa_user.apex`, `1_set_up_int_user.apex`).
+   [`scripts/deploy/post/apex/`](scripts/deploy/post/apex).
 6. Configure the **Sentiment Analysis** component by adding the **AWS Cognito** credentials to its
    corresponding **External Credential**.
 7. Update the **webhook endpoint** to point to the new org's public endpoint.
