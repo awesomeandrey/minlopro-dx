@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "2b5017e8-81ed-4ec6-9c4a-9dace1324fb2",
+  "appPageId" : "ceca8c59-17ea-485e-8c7b-9c0edd98a8c4",
+  "configurationTags" : [ ],
+  "devName" : "mood_intake_form__c",
+  "id" : "8785b0ee-6580-430d-8124-e5dbeef1aab6",
+  "label" : "Mood Intake Form",
+  "pageAccess" : "Public",
+  "routeType" : "custom-mood-intake-form",
+  "type" : "route",
+  "urlPrefix" : "mood-intake-form"
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Used to handle leave requests approval.</description>
+    <doesIncludeBosses>false</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <name>Leave Requests For Approval</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>OrgAdmins</publicGroup>
+        </publicGroups>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>LeaveRequest__c</sobjectType>
+    </queueSobject>
+</Queue>

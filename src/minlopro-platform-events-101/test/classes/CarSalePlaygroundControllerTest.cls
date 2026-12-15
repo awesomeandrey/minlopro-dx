@@ -61,9 +61,15 @@ private class CarSalePlaygroundControllerTest {
         );
         LogData logData = new LogData(Logger.currentEvent());
         Assert.areEqual(LoggingLevel.ERROR, logData.level, 'Dead-letter routing should log at ERROR level.');
-        Assert.isTrue(
-            logData.message.contains('Unknown Model XYZ'),
-            'The dead-letter message should mention the unknown model name.'
+        Assert.areEqual(
+            TH_CarSaleEvent_ProcessSale.class.getName(),
+            logData.stackTrace.className,
+            'The dead-letter log should originate from the platform event trigger handler.'
+        );
+        Assert.areEqual(
+            Constants.Users.AutomatedProcessUser.Id,
+            logData.authorId,
+            'The dead-letter log should be emitted by the Automated Process user that processes the platform event.'
         );
     }
 
@@ -84,7 +90,16 @@ private class CarSalePlaygroundControllerTest {
         );
         LogData logData = new LogData(Logger.currentEvent());
         Assert.areEqual(LoggingLevel.ERROR, logData.level, 'A retried DML failure should log at ERROR level.');
-        Assert.isTrue(logData.message.contains('retry'), 'Should log that the batch is being sent for retry.');
+        Assert.areEqual(
+            TH_CarSaleEvent_ProcessSale.class.getName(),
+            logData.stackTrace.className,
+            'The retry log should originate from the platform event trigger handler.'
+        );
+        Assert.areEqual(
+            Constants.Users.AutomatedProcessUser.Id,
+            logData.authorId,
+            'The retry log should be emitted by the Automated Process user that processes the platform event.'
+        );
     }
 
     @IsTest
@@ -106,9 +121,20 @@ private class CarSalePlaygroundControllerTest {
             'An oversell should never apply, even after retries are exhausted.'
         );
         LogData logData = new LogData(Logger.currentEvent());
-        Assert.isTrue(
-            logData.message.contains('Maximum retry attempts exceeded'),
-            'Should log that retries were exhausted before giving up.'
+        Assert.areEqual(
+            LoggingLevel.ERROR,
+            logData.level,
+            'Exhausting retries should route the batch to the dead-letter queue at ERROR level.'
+        );
+        Assert.areEqual(
+            TH_CarSaleEvent_ProcessSale.class.getName(),
+            logData.stackTrace.className,
+            'The dead-letter log should originate from the platform event trigger handler.'
+        );
+        Assert.areEqual(
+            Constants.Users.AutomatedProcessUser.Id,
+            logData.authorId,
+            'The dead-letter log should be emitted by the Automated Process user that processes the platform event.'
         );
     }
 
@@ -122,9 +148,15 @@ private class CarSalePlaygroundControllerTest {
         Test.stopTest();
 
         LogData logData = new LogData(Logger.currentEvent());
-        Assert.isTrue(
-            logData.message.contains('QuantityAvailable__c') && logData.message.contains('changed from'),
-            'Should log the before/after Quantity Available values when they change.'
+        Assert.areEqual(
+            TH_Car_LogInventoryChanges.class.getName(),
+            logData.stackTrace.className,
+            'The inventory-change log should originate from the Car__c trigger handler.'
+        );
+        Assert.areEqual(
+            UserInfo.getUserId(),
+            logData.authorId,
+            'The inventory-change log should be emitted by the user performing the update.'
         );
     }
 

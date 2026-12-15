@@ -19,8 +19,10 @@
         </approvalActions>
         <assignedApprover>
             <approver>
-                <type>adhoc</type>
+                <name>${SF_ADMIN_USERNAME}</name>
+                <type>user</type>
             </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
         </assignedApprover>
         <label>Approval Stage #1</label>
         <name>Approval_Stage_1</name>
@@ -35,8 +37,8 @@
         <allowDelegate>false</allowDelegate>
         <assignedApprover>
             <approver>
-                <name>${SF_ADMIN_USERNAME}</name>
-                <type>user</type>
+                <name>LeaveRequestsForApproval</name>
+                <type>queue</type>
             </approver>
             <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
         </assignedApprover>

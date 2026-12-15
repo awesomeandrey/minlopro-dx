@@ -2,7 +2,8 @@ import { api, track, wire } from 'lwc';
 import DatatableEditableCdt from 'c/datatableEditableCdt';
 import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
 import { NavigationMixin } from 'lightning/navigation';
-import { isNotEmpty, isValidRecordId, wait } from 'c/utilities';
+import { EnclosingTabId, IsConsoleNavigation, getTabInfo, openSubtab, openTab } from 'lightning/platformWorkspaceApi';
+import { isEmpty, isNotEmpty, isValidRecordId, wait } from 'c/utilities';
 
 export default class CdtLookup extends NavigationMixin(DatatableEditableCdt) {
     @api context;
@@ -77,6 +78,12 @@ export default class CdtLookup extends NavigationMixin(DatatableEditableCdt) {
     @wire(getRecord, { recordId: '$value', fields: '$wiredFields' })
     wiredRecord = {};
 
+    @wire(IsConsoleNavigation)
+    isConsoleNavigation = false;
+
+    @wire(EnclosingTabId)
+    enclosingTabId;
+
     @track hasRendered = false;
     @track boundEscapeFromWindowClick = this.escapeFromWindowClick.bind(this);
 
@@ -144,29 +151,45 @@ export default class CdtLookup extends NavigationMixin(DatatableEditableCdt) {
         this.notifyError(error);
     }
 
-    handleNavigate(event) {
+    async handleNavigate(event) {
         super.log(this.handleNavigate);
         event.preventDefault();
         if (!this.value) {
             return;
         }
-        this[NavigationMixin.GenerateUrl]({
-            type: 'standard__recordPage',
-            attributes: {
-                recordId: this.value,
-                objectApiName: this.objectApiName,
-                actionName: 'view'
+        if (this.isConsoleNavigation) {
+            try {
+                if (isEmpty(this.enclosingTabId)) {
+                    // No enclosing tab to attach a subtab to - open a new primary tab instead;
+                    await openTab({ recordId: this.value, focus: true });
+                } else {
+                    const tabInfo = await getTabInfo(this.enclosingTabId);
+                    // Salesforce's own docs disagree on the casing of this field (isSubtab vs isSubTab);
+                    const primaryTabId = tabInfo.isSubtab ? tabInfo.parentTabId : tabInfo.tabId;
+                    await openSubtab(primaryTabId, { recordId: this.value, focus: true });
+                }
+                return;
+            } catch (error) {
+                super.log(this.handleNavigate, error, 'error');
+                // Fall through to the browser-tab path below;
             }
-        })
-            .then((url) => {
-                window.open(url, '_blank').focus();
-            })
-            .catch((error) => {
-                this.notifyError(error);
+        }
+        try {
+            const url = await this[NavigationMixin.GenerateUrl]({
+                type: 'standard__recordPage',
+                attributes: {
+                    recordId: this.value,
+                    objectApiName: this.objectApiName,
+                    actionName: 'view'
+                }
             });
+            window.open(url, '_blank').focus();
+        } catch (error) {
+            this.notifyError(error);
+        }
     }
 
-    // Service Methods;
+    // Service Methods
 
     escapeFromWindowClick(event) {
         super.log(this.escapeFromWindowClick, event.detail);
