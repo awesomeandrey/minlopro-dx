@@ -1,22 +1,30 @@
 <template>
     <lightning-card title="Components Workspace" icon-name="standard:dashboard_ea">
         <lightning-button-group slot="actions">
+            <lightning-button
+                label="Analyze with Agentforce"
+                icon-name="utility:einstein"
+                icon-position="left"
+                title="Analyze Component with Agentforce"
+                disabled={isAnalyzeDisabled}
+                onclick={handleAnalyzeClick}
+            ></lightning-button>
             <lightning-button-icon-stateful
                 icon-name="utility:collapse_all"
-                selected={doCollapseTabs}
-                onclick={handleToggleTabs}
+                selected={doCollapseNav}
+                onclick={handleToggleNav}
             ></lightning-button-icon-stateful>
         </lightning-button-group>
         <div class="container">
             <div class="navigation">
-                <lightning-vertical-navigation selected-item={selectedTabName} onselect={handleSelectTab}>
+                <lightning-vertical-navigation selected-item={selectedComponentName} onselect={handleSelectComponent}>
                     <lightning-vertical-navigation-section label="LWC">
-                        <template for:each={tabs} for:item="tabItem">
+                        <template for:each={components} for:item="componentItem">
                             <lightning-vertical-navigation-item-icon
-                                key={tabItem.name}
-                                label={tabItem.label}
-                                name={tabItem.name}
-                                icon-name={tabItem.iconName}
+                                key={componentItem.name}
+                                label={componentItem.label}
+                                name={componentItem.name}
+                                icon-name={componentItem.iconName}
                             ></lightning-vertical-navigation-item-icon>
                         </template>
                     </lightning-vertical-navigation-section>
