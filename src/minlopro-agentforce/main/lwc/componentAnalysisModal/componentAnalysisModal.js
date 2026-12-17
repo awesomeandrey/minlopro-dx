@@ -1,6 +1,7 @@
 import { api, track } from 'lwc';
 import LightningModal from 'lightning/modal';
-import { to, waitAsync, cloneObject } from 'c/utilities';
+import { to, cloneObject } from 'c/utilities';
+import analyzeComponent from '@salesforce/apex/ComponentAnalyzerController.analyzeComponent';
 
 export default class ComponentAnalysisModal extends LightningModal {
     // Pre-built properties;
@@ -12,7 +13,7 @@ export default class ComponentAnalysisModal extends LightningModal {
     @api componentApiName;
 
     @track loading = true;
-    @track data = null;
+    @track summary = null;
     @track error = null;
 
     async connectedCallback() {
@@ -22,49 +23,13 @@ export default class ComponentAnalysisModal extends LightningModal {
     async runAnalysis() {
         this.loading = true;
         this.error = null;
-        const [error, data] = await to(this.fetchAnalysis(this.componentApiName));
+        const [error, summary] = await to(analyzeComponent({ componentApiName: this.componentApiName }));
         this.loading = false;
         if (error) {
             this.error = cloneObject(error);
             return;
         }
-        this.data = data;
-    }
-
-    async fetchAnalysis(componentApiName) {
-        // Placeholder until ComponentAnalyzerController + Prompt Template are wired up (exercises.md);
-        // no established Apex response DTO yet, so this shape is provisional;
-        // Real analysis will take a few seconds (LLM round-trip) — imitate that latency here so the
-        // loading UI (stencil skeleton) is exercised realistically ahead of the real integration;
-        await waitAsync(4500);
-        return {
-            componentApiName,
-            summary: `Placeholder summary for "${componentApiName}" — Apex/Prompt Template integration not wired up yet.`,
-            standardComponents: ['lightning-card', 'lightning-button'],
-            customComponents: ['c-error-alert'],
-            parsedSuccessfully: true,
-            rawResponse: null
-        };
-    }
-
-    get summary() {
-        return this.data?.summary;
-    }
-
-    get standardComponents() {
-        return this.data?.standardComponents || [];
-    }
-
-    get customComponents() {
-        return this.data?.customComponents || [];
-    }
-
-    get parsedSuccessfully() {
-        return this.data?.parsedSuccessfully ?? true;
-    }
-
-    get rawResponse() {
-        return this.data?.rawResponse;
+        this.summary = summary;
     }
 
     get showResult() {
