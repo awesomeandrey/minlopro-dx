@@ -80,7 +80,7 @@ public without sharing class Constants {
     }
 
     public class NamedCredential {
-        public final String Loopback = 'SalesforceRestApi';
+        public final String Loopback = 'SalesforceRestApi1';
     }
 
     public class Files {

@@ -15,6 +15,7 @@ Metadata lives under `src/`, organized into semantic package directories declare
 Conventions for Apex, LWC, and Aura are defined in `CODECONVENTIONS.md` — always follow them.
 
 - Always prefer standard/base Lightning components (`lightning-*`) over custom-built ones; reach for a custom implementation only when the task's complexity genuinely requires it.
+- When creating new metadata (Apex classes, LWCs, etc.), always set `apiVersion` to match `sourceApiVersion` in `sfdx-project.json` — don't copy a stale version from an older file being used as a reference/template.
 
 ## UI / Visual Design
 

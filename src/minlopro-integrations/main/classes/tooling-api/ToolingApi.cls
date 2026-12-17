@@ -77,4 +77,16 @@ public inherited sharing class ToolingApi {
         public String ParameterValue;
         public Integer SequenceNumber;
     }
+
+    public class LightningComponentResource {
+        public Id Id;
+        public String FilePath;
+        public String Format;
+        public String Source;
+        public LightningComponentBundle LightningComponentBundle;
+    }
+
+    public class LightningComponentBundle {
+        public String DeveloperName;
+    }
 }
