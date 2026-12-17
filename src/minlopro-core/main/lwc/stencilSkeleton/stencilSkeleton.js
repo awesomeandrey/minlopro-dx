@@ -6,6 +6,7 @@ export default class StencilSkeleton extends LightningElement {
     @api shortLines = 2;
     @api mediumLines = 2;
     @api longLines = 2;
+    @api height = 0.33; // REM, passed through to each underlying c-stencil line;
 
     @track uuid;
 

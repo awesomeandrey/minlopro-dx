@@ -6,6 +6,7 @@
     <mutingPermissionSets>AdminUser_MutedPermissions</mutingPermissionSets>
     <permissionSets>Minlopro_AccessPublicRestEndpoint</permissionSets>
     <permissionSets>Minlopro_Admin</permissionSets>
+    <permissionSets>Minlopro_AgentforceUser</permissionSets>
     <permissionSets>Minlopro_AiUser</permissionSets>
     <permissionSets>Minlopro_ApprovalProcessBreakdown</permissionSets>
     <permissionSets>Minlopro_CarsManager</permissionSets>
@@ -31,6 +32,12 @@
     <permissionSets>Profile2PermSet__Profiles_to_Perm_Set_App_Access</permissionSets>
     <permissionSets>dlrs__LookupRollupSummariesFull</permissionSets>
     <permissionSets>dlrs__LookupRollupSummariesReadOnly</permissionSets>
+    <permissionSets>force__AgentforceServiceAgentBase</permissionSets>
+    <permissionSets>force__AgentforceServiceAgentBuilder</permissionSets>
+    <permissionSets>force__AgentforceServiceAgentSecureBase</permissionSets>
+    <permissionSets>force__CopilotSalesforceAdmin</permissionSets>
+    <permissionSets>force__CopilotSalesforceUser</permissionSets>
+    <permissionSets>force__UseSetupWithAgentforce</permissionSets>
     <permissionSets>orgcheck__OrgCheck_Users_PS</permissionSets>
     <permissionSets>smon__Streaming_Monitor</permissionSets>
     <status>Updated</status>

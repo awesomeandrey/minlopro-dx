@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <description>Modal displaying the AI-generated analysis of a POC component's source</description>
+    <isExposed>false</isExposed>
+    <masterLabel>Component Analysis Modal</masterLabel>
+</LightningComponentBundle>

@@ -1,5 +1,5 @@
 @SuppressWarnings('PMD')
-public inherited sharing class Constants {
+public without sharing class Constants {
     public static Constants.Org Org {
         get {
             return Org == null ? (Org = new Constants.Org()) : Org;
@@ -93,15 +93,27 @@ public inherited sharing class Constants {
                 return this.usersByAlias.get(this.autoProcAlias);
             }
         }
+        public final User QaUser {
+            get {
+                return this.usersByAlias.get(this.qaUserAlias);
+            }
+        }
+        public final User IntUser {
+            get {
+                return this.usersByAlias.get(this.intUserAlias);
+            }
+        }
 
         private final String autoProcAlias = 'autoproc';
+        private final String qaUserAlias = 'qauser';
+        private final String intUserAlias = 'intuser';
         private final Map<String, User> usersByAlias = new Map<String, User>();
 
         private Users() {
             for (User userItem : [
                 SELECT Id, Name, Profile.Name, IsActive, Alias
                 FROM User
-                WHERE Alias IN :Lists.of(this.autoProcAlias)
+                WHERE Alias IN :Lists.of(this.autoProcAlias, this.qaUserAlias, this.intUserAlias)
                 LIMIT 10
             ]) {
                 this.usersByAlias.put(userItem.Alias, userItem);

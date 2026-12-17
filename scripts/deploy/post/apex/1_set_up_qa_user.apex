@@ -1,13 +1,9 @@
-// Lookup QA user by alias;
-final String qaUserAlias = 'qauser';
-List<User> foundUsers = [SELECT Id FROM User WHERE Alias = :qaUserAlias AND IsActive = TRUE LIMIT 1];
-if (foundUsers.isEmpty()) {
-    System.debug(String.format('\n\n QA User with [{0}] alias was not found. \n', Lists.of(qaUserAlias)));
+// Lookup QA user via Constants;
+User qaUser = Constants.Users.QaUser;
+if (qaUser == null) {
+    System.debug('\n\n QA User was not found. \n');
     return;
 }
-
-// Set up QA user;
-User qaUser = foundUsers[0];
 
 // Switch to custom profile + update QA user details;
 update new User(

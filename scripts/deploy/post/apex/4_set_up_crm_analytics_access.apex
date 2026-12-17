@@ -12,13 +12,12 @@ if ([SELECT Id FROM PermissionSetLicense WHERE DeveloperName = :crmAnalyticsLice
 
 // Query users
 User adminUser = new User(Id = UserInfo.getUserId());
-List<User> foundUsers = [SELECT Id FROM User WHERE Alias = 'qauser' AND IsActive = TRUE LIMIT 1];
-if (foundUsers.isEmpty()) {
-    System.debug(String.format('\n\n QA User with [{0}] alias was not found. \n', Lists.of('qauser')));
+User qaUser = Constants.Users.QaUser;
+if (qaUser == null) {
+    System.debug('\n\n QA User was not found. \n');
     return;
 }
-User qaUser = foundUsers[0];
-foundUsers = [
+List<User> foundUsers = [
     SELECT Id
     FROM User
     WHERE ProfileId = :Constants.Profiles.AnalyticsCloudIntegrationUser.Id AND IsActive = TRUE

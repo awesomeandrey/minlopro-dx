@@ -3,6 +3,7 @@ import { CurrentPageReference } from 'lightning/navigation';
 import { EnclosingTabId, setTabLabel, setTabIcon } from 'lightning/platformWorkspaceApi';
 import { log as $Log } from 'lightning/logger';
 import { cloneObject, isEmpty, isNotEmpty } from 'c/utilities';
+import ComponentAnalysisModal from 'c/componentAnalysisModal';
 
 import FORM_FACTOR from '@salesforce/client/formFactor';
 
@@ -12,8 +13,10 @@ import IS_LEADS_MANAGER from '@salesforce/customPermission/IsLeadManager';
 import IS_OCR_USER from '@salesforce/customPermission/IsOcrUser';
 
 export default class Workspace extends LightningElement {
-    @track selectedTabName = this.isValidTabName(this.lc_selectedTabName) ? this.lc_selectedTabName : 'playground';
-    @track doCollapseTabs = this.lc_doCollapseTabs;
+    @track selectedComponentName = this.isValidComponentName(this.lc_selectedComponentName)
+        ? this.lc_selectedComponentName
+        : 'playground';
+    @track doCollapseNav = this.lc_doCollapseNav;
     @track componentConstructor = null;
     @track error = null;
 
@@ -42,9 +45,13 @@ export default class Workspace extends LightningElement {
         return 'Unsupported form factor detected.';
     }
 
-    get tabs() {
+    get isAnalyzeDisabled() {
+        return isEmpty(this.selectedComponentName);
+    }
+
+    get components() {
         // 'name' property corresponds to LWC component API name;
-        const componentTabs = [
+        const components = [
             { label: 'Playground', name: 'playground', iconName: 'utility:activity', visible: true },
             { label: 'Currency Rollup', name: 'currencyRollupTab', iconName: 'utility:money', visible: true },
             { label: 'Duplicates Manager', name: 'duplicatesManagerTab', iconName: 'utility:groups', visible: true },
@@ -88,53 +95,53 @@ export default class Workspace extends LightningElement {
                 visible: true
             }
         ];
-        return componentTabs
+        return components
             .sort(({ label: l1 }, { label: l2 }) => {
                 return l1.localeCompare(l2);
             })
-            .map((tabInfo) => {
-                tabInfo.label = this.doCollapseTabs ? '' : tabInfo.label;
-                tabInfo.iconName = isEmpty(tabInfo.iconName) ? 'utility:bundle_policy' : tabInfo.iconName;
-                return tabInfo;
+            .map((componentInfo) => {
+                componentInfo.label = this.doCollapseNav ? '' : componentInfo.label;
+                componentInfo.iconName = isEmpty(componentInfo.iconName) ? 'utility:bundle_policy' : componentInfo.iconName;
+                return componentInfo;
             })
             .filter(({ visible = false }) => visible);
     }
 
-    get selectedTab() {
-        return this.tabs.find(({ name }) => name === this.selectedTabName) || {};
+    get selectedComponent() {
+        return this.components.find(({ name }) => name === this.selectedComponentName) || {};
     }
 
-    get lc_selectedTabName() {
-        return window.localStorage.getItem('selectedTabName');
+    get lc_selectedComponentName() {
+        return window.localStorage.getItem('selectedComponentName');
     }
 
-    get lc_doCollapseTabs() {
-        return window.localStorage.getItem('doCollapseTabs') === 'true';
+    get lc_doCollapseNav() {
+        return window.localStorage.getItem('doCollapseNav') === 'true';
     }
 
     async connectedCallback() {
-        await this.instantiate(this.selectedTabName);
+        await this.instantiate(this.selectedComponentName);
         this.log();
     }
 
-    async handleSelectTab(event) {
+    async handleSelectComponent(event) {
         // Fired immediately upon 'lightning-vertical-navigation' LWC load if 'name' property is specified;
         const { name } = event.detail;
-        if (this.selectedTabName === name) {
+        if (this.selectedComponentName === name) {
             return;
         }
-        // Capture tab selection;
-        this.selectedTabName = name;
-        window.localStorage.setItem('selectedTabName', name);
+        // Capture component selection;
+        this.selectedComponentName = name;
+        window.localStorage.setItem('selectedComponentName', name);
         // Instantiate LWC;
         await this.instantiate(name);
         // Log to 'Lightning Logger Event' ELF
         this.log();
     }
 
-    handleToggleTabs() {
-        this.doCollapseTabs = !this.doCollapseTabs;
-        window.localStorage.setItem('doCollapseTabs', `${this.doCollapseTabs}`); // Cast to string;
+    handleToggleNav() {
+        this.doCollapseNav = !this.doCollapseNav;
+        window.localStorage.setItem('doCollapseNav', `${this.doCollapseNav}`);
     }
 
     async instantiate(componentName) {
@@ -148,12 +155,21 @@ export default class Workspace extends LightningElement {
         }
     }
 
-    isValidTabName(tabNameToCheck) {
-        return this.tabs.some(({ name }) => name === tabNameToCheck);
+    async handleAnalyzeClick() {
+        // The modal drives its own analysis call and loading state — see componentAnalysisModal.js;
+        await ComponentAnalysisModal.open({
+            label: `Component Analysis — ${this.selectedComponentName}`,
+            size: 'large',
+            componentApiName: this.selectedComponentName
+        });
+    }
+
+    isValidComponentName(componentNameToCheck) {
+        return this.components.some(({ name }) => name === componentNameToCheck);
     }
 
     log() {
         // Log structure: Constructor Name | Event Name | Event Value
-        $Log(`${this.constructor.name}.js | Selected Workspace Tab | ${this.selectedTab?.label}`);
+        $Log(`${this.constructor.name}.js | Selected Workspace Component Tab | ${this.selectedComponent?.label}`);
     }
 }

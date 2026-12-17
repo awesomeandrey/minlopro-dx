@@ -14,10 +14,10 @@
       "type" : "component"
     }, {
       "componentAttributes" : {
-        "richTextValue" : "<p style=\"text-align: center;\"><span style=\"font-family: monospace; font-size: 14px;\">We're happy you stopped by! ✨ This site is a live Salesforce Experience Cloud playground, so feel free to explore. Click around, try the components, and submit a form or two to see how it all works behind the scenes. 🚀</span></p><p style=\"text-align: center;\"><br></p><p style=\"text-align: center;\"><span style=\"font-family: monospace; font-size: 14px;\">Curious how it's built? 🛠️ Everything that runs this site is open source in the </span><a href=\"https://github.com/awesomeandrey/minlopro-dx\" rel=\"noopener noreferrer\" target=\"null\" style=\"font-family: monospace; font-size: 14px;\"><strong>minlopro-dx repository on GitHub</strong></a><span style=\"font-family: monospace; font-size: 14px;\">, including the metadata, LWCs, Apex and CI/CD pipelines. ⭐ Star it, fork it, or borrow ideas for your own org. Happy exploring! 🙌</span></p>"
+        "richTextValue" : "<div class=\"slds-box slds-p-around_large slds-text-align_center\" style=\"background-color: #f7f8fa; border-color: #e5e8ed;\">\n  <p class=\"slds-m-bottom_medium\" style=\"font-size: 1rem; line-height: 1.1;\">\n    We're happy you stopped by! ✨ This site is a live <strong>Salesforce Experience Cloud playground</strong>,\n    so feel free to explore. Click around, <strong>try the components</strong>, and <strong>submit a form or two</strong> to see\n    how it all works behind the scenes. 🚀\n  </p>\n  <p class=\"slds-m-bottom_none\" style=\"font-size: 1rem; line-height: 1.1;\">\n    Curious how it's built? 🛠️ Everything that runs this site is <strong>open source</strong> in the\n    <a href=\"https://github.com/awesomeandrey/minlopro-dx\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>minlopro-dx repository on GitHub</strong></a>,\n    including the <strong>metadata</strong>, <strong>LWCs</strong>, <strong>Apex</strong> and <strong>CI/CD pipelines</strong>. ⭐ Star it, fork it, or borrow ideas\n    for your own org. Happy exploring! 🙌\n  </p>\n</div>"
       },
-      "componentName" : "forceCommunity:richTextInline",
-      "id" : "dff8cfff-0eaf-455f-be90-96ba9f3132ed",
+      "componentName" : "forceCommunity:htmlBlock",
+      "id" : "1bfd2343-aa35-416b-95e0-a5c940f2e01b",
       "renderPriority" : "NEUTRAL",
       "renditionMap" : { },
       "type" : "component"
@@ -32,12 +32,12 @@
           "UUID" : "19a50a30-3a60-497a-90ce-f0afe584b3cf",
           "activeTab" : "",
           "tabs" : [ {
-            "UUID" : "483004d1-a25b-4aeb-bcbd-45bddf66d520",
+            "UUID" : "34f4d5af-70d2-464b-8096-4db53cf7aaee",
             "allowGuestUser" : true,
             "locked" : false,
             "seedComponents" : [ ],
-            "tabKey" : "2286e",
-            "tabName" : "What's Up? 🐲"
+            "tabKey" : "3350d",
+            "tabName" : "YouTube 🔴"
           }, {
             "UUID" : "c4fb8407-94c2-455b-841b-f31f32bfcd88",
             "allowGuestUser" : true,
@@ -52,13 +52,6 @@
             "seedComponents" : [ ],
             "tabKey" : "4e5c5",
             "tabName" : "Web-To-Case 🙋"
-          }, {
-            "UUID" : "34f4d5af-70d2-464b-8096-4db53cf7aaee",
-            "allowGuestUser" : true,
-            "locked" : false,
-            "seedComponents" : [ ],
-            "tabKey" : "3350d",
-            "tabName" : "YouTube 🔴"
           } ],
           "useOverflowMenu" : true
         }
@@ -68,27 +61,17 @@
       "regions" : [ {
         "components" : [ {
           "componentAttributes" : {
-            "richTextValue" : "<p><span style=\"color: rgb(255, 255, 255);\">Invisible text placeholder</span></p>"
+            "richTextValue" : "<p><br></p><div class=\"sfdcCbVideoContainer\"><iframe class=\"sfdcCbVideo\" allowfullscreen=\"true\" width=\"100%\" title=\"Video from https://www.youtube.com/embed/DvqtHMrvp8k\" src=\"https://www.youtube.com/embed/DvqtHMrvp8k\"></iframe></div><p>&nbsp;</p>"
           },
           "componentName" : "forceCommunity:richTextInline",
-          "id" : "61599d3a-a1ed-4f13-b425-297900c01b94",
-          "renderPriority" : "NEUTRAL",
-          "renditionMap" : { },
-          "type" : "component"
-        }, {
-          "componentAttributes" : {
-            "flowArguments" : "[{\"label\":\"referrer_code\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"{!referrer_code}\"}]",
-            "flowName" : "Minlopro_DigEx_CaptureSentiment"
-          },
-          "componentName" : "forceCommunity:flowCommunity",
-          "id" : "14894daa-264d-4133-9009-ce48e854afe1",
+          "id" : "e5664944-6a9e-4ad5-9f8d-a8e2576bb67e",
           "renderPriority" : "NEUTRAL",
           "renditionMap" : { },
           "type" : "component"
         } ],
-        "id" : "483004d1-a25b-4aeb-bcbd-45bddf66d520",
-        "regionLabel" : "What's Up? 🐲",
-        "regionName" : "2286e",
+        "id" : "34f4d5af-70d2-464b-8096-4db53cf7aaee",
+        "regionLabel" : "YouTube 🔴",
+        "regionName" : "3350d",
         "renditionMap" : { },
         "type" : "region"
       }, {
@@ -119,22 +102,6 @@
         "regionName" : "4e5c5",
         "renditionMap" : { },
         "type" : "region"
-      }, {
-        "components" : [ {
-          "componentAttributes" : {
-            "richTextValue" : "<p><br></p><div class=\"sfdcCbVideoContainer\"><iframe class=\"sfdcCbVideo\" allowfullscreen=\"true\" width=\"100%\" title=\"Video from https://www.youtube.com/embed/DvqtHMrvp8k\" src=\"https://www.youtube.com/embed/DvqtHMrvp8k\"></iframe></div><p>&nbsp;</p>"
-          },
-          "componentName" : "forceCommunity:richTextInline",
-          "id" : "e5664944-6a9e-4ad5-9f8d-a8e2576bb67e",
-          "renderPriority" : "NEUTRAL",
-          "renditionMap" : { },
-          "type" : "component"
-        } ],
-        "id" : "34f4d5af-70d2-464b-8096-4db53cf7aaee",
-        "regionLabel" : "YouTube 🔴",
-        "regionName" : "3350d",
-        "renditionMap" : { },
-        "type" : "region"
       } ],
       "renderPriority" : "NEUTRAL",
       "renditionMap" : { },
@@ -152,7 +119,7 @@
       "componentAttributes" : {
         "customHeadTags" : "<meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">",
         "description" : "",
-        "title" : "Home"
+        "title" : "Minlopro - DigEx 🏠 "
       },
       "componentName" : "forceCommunity:seoAssistant",
       "id" : "e8add185-5501-4942-968f-4dc4b7cab31f",

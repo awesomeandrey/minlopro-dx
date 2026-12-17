@@ -1,0 +1,71 @@
+{
+  "appPageId" : "ceca8c59-17ea-485e-8c7b-9c0edd98a8c4",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "2b5017e8-81ed-4ec6-9c4a-9dace1324fb2",
+  "label" : "Mood Intake Form",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "9ae9641a-fe37-496e-be1d-0b3140ae0532",
+          "columns" : [ {
+            "UUID" : "4be64b3b-ba83-4701-896d-61a92d953f55",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "9ae9641a-fe37-496e-be1d-0b3140ae0532",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "flowArguments" : "[{\"label\":\"referrer_code\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"{!referrer_code}\"}]",
+            "flowName" : "Minlopro_DigEx_CaptureSentiment"
+          },
+          "componentName" : "forceCommunity:flowCommunity",
+          "id" : "7021bdd4-6e60-43dd-b400-d155211e5811",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "4be64b3b-ba83-4701-896d-61a92d953f55",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "b1ae9f79-f71b-48c4-a504-2e82b0466c77",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Mood Intake Form ⛵"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "46dc47ff-bcf2-41af-b885-64ca143cd2a2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "37804933-bbb7-489d-96c8-7dfc7912fcab",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "BIGuMbINxUUPKhG01SUcMMJNvZRHRb",
+  "type" : "view",
+  "viewType" : "custom-mood-intake-form"
+}

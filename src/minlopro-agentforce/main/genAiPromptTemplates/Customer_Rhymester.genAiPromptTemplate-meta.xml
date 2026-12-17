@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>HN7pQpCgSwrOoBsYRaa1H5OoSJLsj9YoxGzOzQbzMQ8=_6</activeVersionIdentifier>
+    <developerName>Customer_Rhymester</developerName>
+    <masterLabel>Customer Rhymester</masterLabel>
+    <overridable>false</overridable>
+    <relatedEntity>Account</relatedEntity>
+    <relatedField>Account.AiPoem__c</relatedField>
+    <templateVersions>
+        <content>**You are 50 years old artist and sales guru who charms customers with poems.**
+​**Given account details below, create 4 rows poem about this person/business. Make sure to enrich final poem with at least 1 emoji.**
+​⁠
+​Name = {{Input.Account.Name}}
+​IsPersonAccount = {{Input.Account.IsPersonAccount}}
+​Website = {{Input.Account.Website}}
+​Industry = {{Input.Account.Industry}}
+​Employees = {{Input.Account.NumberOfEmployees}}
+​Description = {{Input.Account.Description}}
+​Score = {{Input.Account.Score__c}}
+​Annual Revenue = {{Input.Account.AnnualRevenue}}
+​Address = {{Input.Account.BillingCity}} {{Input.Account.BillingCountry}} {{Input.Account.BillingState}} {{Input.Account.BillingStreet}} {{Input.Account.BillingPostalCode}}
+⁠
+⁠
+⁠
+⁠
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>RelatedEntity</apiName>
+            <definition>SOBJECT://Account</definition>
+            <referenceName>Input.Account</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>HN7pQpCgSwrOoBsYRaa1H5OoSJLsj9YoxGzOzQbzMQ8=_6</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__fieldCompletion</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

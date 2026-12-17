@@ -1,26 +1,19 @@
-import { LightningElement, wire, track } from 'lwc';
+import { api, LightningElement, wire, track } from 'lwc';
 import {
     EnclosingTabId,
     IsConsoleNavigation,
-    closeTab,
-    disableTabClose,
-    focusTab,
-    getAllTabInfo,
-    getFocusedTabInfo,
     getTabInfo,
     openSubtab,
     openTab,
-    refreshTab,
-    setTabHighlighted,
-    setTabIcon,
-    setTabLabel
+    setTabHighlighted
 } from 'lightning/platformWorkspaceApi';
 import { NavigationMixin } from 'lightning/navigation';
 import { isEmpty, resolveRecordId } from 'c/utilities';
 
 export default class WorkspaceApiTab extends NavigationMixin(LightningElement) {
+    @api recordId;
+
     @track generatedAccountUrl = null;
-    @track sampleAccountId = resolveRecordId('${SF_SAMPLE_PERSON_ACCOUNT_ID}');
     @track errorObj = null;
 
     @wire(IsConsoleNavigation)
@@ -28,6 +21,10 @@ export default class WorkspaceApiTab extends NavigationMixin(LightningElement) {
 
     @wire(EnclosingTabId)
     enclosingTabId;
+
+    get sampleAccountId() {
+        return this.recordId ?? resolveRecordId('${SF_SAMPLE_PERSON_ACCOUNT_ID}');
+    }
 
     get datatableKeyFieldName() {
         return 'Id';
