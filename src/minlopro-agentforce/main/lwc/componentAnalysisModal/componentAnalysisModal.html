@@ -10,35 +10,7 @@
             <c-error-alert value={error}></c-error-alert>
         </template>
         <template lwc:elseif={showResult}>
-            <template lwc:if={parsedSuccessfully}>
-                <p class="slds-text-heading_small slds-m-bottom_small">{summary}</p>
-                <div class="slds-grid slds-wrap slds-gutters">
-                    <div class="slds-col slds-size_1-of-2">
-                        <h3 class="slds-text-title_caps slds-m-bottom_x-small">Standard Components</h3>
-                        <ul class="slds-has-dividers_bottom-space">
-                            <template for:each={standardComponents} for:item="componentTag">
-                                <li key={componentTag} class="slds-item">
-                                    <lightning-badge label={componentTag}></lightning-badge>
-                                </li>
-                            </template>
-                        </ul>
-                    </div>
-                    <div class="slds-col slds-size_1-of-2">
-                        <h3 class="slds-text-title_caps slds-m-bottom_x-small">Custom Components</h3>
-                        <ul class="slds-has-dividers_bottom-space">
-                            <template for:each={customComponents} for:item="componentTag">
-                                <li key={componentTag} class="slds-item">
-                                    <lightning-badge label={componentTag}></lightning-badge>
-                                </li>
-                            </template>
-                        </ul>
-                    </div>
-                </div>
-            </template>
-            <template lwc:else>
-                <p class="slds-text-color_weak slds-m-bottom_small">Couldn't parse a structured response — showing raw output:</p>
-                <pre class="slds-text-longform">{rawResponse}</pre>
-            </template>
+            <lightning-formatted-rich-text value={summary}></lightning-formatted-rich-text>
         </template>
     </lightning-modal-body>
     <lightning-modal-footer>

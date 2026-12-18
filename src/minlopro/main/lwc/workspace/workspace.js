@@ -159,7 +159,7 @@ export default class Workspace extends LightningElement {
         // The modal drives its own analysis call and loading state — see componentAnalysisModal.js;
         await ComponentAnalysisModal.open({
             label: `Component Analysis — ${this.selectedComponentName}`,
-            size: 'large',
+            size: 'medium',
             componentApiName: this.selectedComponentName
         });
     }
