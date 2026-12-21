@@ -1,3 +1,8 @@
+---
+name: push-metadata-to-scratch-org
+description: Deploy local source changes to the connected Salesforce scratch org via npm run src:push, with automatic Prettier formatting.
+---
+
 # Push Metadata to Scratch Org
 
 Deploy local source changes to the connected Salesforce scratch org.

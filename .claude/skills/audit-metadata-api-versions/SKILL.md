@@ -1,6 +1,9 @@
-# Audit Salesforce Metadata API Versions
+---
+name: audit-metadata-api-versions
+description: Analyze all Salesforce metadata components under src/ to identify API version distribution and technical debt, via scripts/util/metadata/audit-api-versions.sh.
+---
 
-## Command Purpose
+# Audit Salesforce Metadata API Versions
 
 Analyze all Salesforce metadata components in the project to identify API version distribution and technical debt. Generate a pivot table showing component counts grouped by metadata type and API version.
 
@@ -14,7 +17,7 @@ Analyze all Salesforce metadata components in the project to identify API versio
 
 ### Step 2: Leverage the Audit Script
 
-Use existing "scripts/util/metadata/audit-api-versions.sh" bash script that does the following:
+Use the existing `scripts/util/metadata/audit-api-versions.sh` bash script that does the following:
 
 **Script Requirements:**
 
@@ -53,8 +56,8 @@ Use existing "scripts/util/metadata/audit-api-versions.sh" bash script that does
 
 ### Step 3: Execute the Script
 
-1. Make the script executable: `chmod +x audit-api-versions.sh`
-2. Run the script: `./audit-api-versions.sh`
+1. Make the script executable: `chmod +x scripts/util/metadata/audit-api-versions.sh`
+2. Run the script: `./scripts/util/metadata/audit-api-versions.sh`
 3. Capture both stdout and any errors
 
 ### Step 4: Analyze Results
@@ -99,42 +102,15 @@ Based on the audit results, provide:
     - Calculate: `(Components on old versions / Total components) × 100`
     - Provide benchmark context (e.g., "<10% is excellent, >30% needs attention")
 
-### Step 6: Cleanup and Documentation
+## Expected Output
 
-1. Confirm the CSV file was created successfully
-2. Offer to add the audit script to `.gitignore` or commit it to the repo
-3. Suggest adding this command to project documentation
+Report, in plain prose and tables:
 
-## Expected Output Format
-
-Display results in this structure:
-
-```
-╔════════════════════════════════════════════════════════════════════╗
-║         SALESFORCE METADATA API VERSION AUDIT REPORT              ║
-╚════════════════════════════════════════════════════════════════════╝
-
-📊 Audit Summary
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  Total Components:        189
-  Metadata Types:          5
-  API Versions Found:      42.0 → 62.0
-  Deprecated Components:   23 (12.2%)
-
-[Display formatted pivot table here]
-
-⚠️  Risk Analysis
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  🔴 Critical (< v50.0):   23 components
-  🟡 Warning (v50.0-55.0): 38 components
-  🟢 Healthy (> v55.0):    128 components
-
-💡 Recommendations
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  [Specific, actionable recommendations here]
-
-📁 Report saved to: build/metadata-api-version-audit.csv
-```
+- Audit summary: total components, metadata types, API version range, deprecated component count/percentage.
+- The pivot table itself.
+- Risk analysis: critical/warning/healthy counts.
+- Recommendations (above).
+- Report location: `build/metadata-api-version-audit.csv`.
 
 ## Error Handling
 
@@ -149,11 +125,3 @@ Display results in this structure:
 - Current Salesforce release cycle: 3 major releases per year
 - Best practice: Keep metadata within last 5 API versions
 - This audit does NOT make any changes to metadata files (read-only operation)
-
-## Success Criteria
-
-✅ Script executes without errors
-✅ CSV file generated in `build/` directory
-✅ Pivot table displays complete data
-✅ Risk assessment identifies actionable items
-✅ Recommendations are specific to the analyzed codebase
