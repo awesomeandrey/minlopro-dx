@@ -9,6 +9,12 @@ import getNamedCredentialsApex from '@salesforce/apex/NamedCredentialsController
 import invokeApex from '@salesforce/apex/NamedCredentialsController.invoke';
 
 export default class NamedCredentialsTab extends NavigationMixin(LightningElement) {
+    columns = [
+        { label: 'Label', fieldName: 'label' },
+        { label: 'API Name', fieldName: 'apiName', type: 'customCodeSnippet' },
+        { label: 'Type', fieldName: 'type', type: 'customBadge' }
+    ];
+
     @track selectedValue = 'SalesforceRestApi';
     @track loading = true;
     @track calloutStats = null;
