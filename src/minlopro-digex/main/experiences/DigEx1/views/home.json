@@ -14,10 +14,10 @@
       "type" : "component"
     }, {
       "componentAttributes" : {
-        "richTextValue" : "<div class=\"slds-box slds-p-around_large slds-text-align_center\" style=\"background-color: #f7f8fa; border-color: #e5e8ed;\">\n  <p class=\"slds-m-bottom_medium\" style=\"font-size: 1rem; line-height: 1.1;\">\n    We're happy you stopped by! ✨ This site is a live <strong>Salesforce Experience Cloud playground</strong>,\n    so feel free to explore. Click around, <strong>try the components</strong>, and <strong>submit a form or two</strong> to see\n    how it all works behind the scenes. 🚀\n  </p>\n  <p class=\"slds-m-bottom_none\" style=\"font-size: 1rem; line-height: 1.1;\">\n    Curious how it's built? 🛠️ Everything that runs this site is <strong>open source</strong> in the\n    <a href=\"https://github.com/awesomeandrey/minlopro-dx\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>minlopro-dx repository on GitHub</strong></a>,\n    including the <strong>metadata</strong>, <strong>LWCs</strong>, <strong>Apex</strong> and <strong>CI/CD pipelines</strong>. ⭐ Star it, fork it, or borrow ideas\n    for your own org. Happy exploring! 🙌\n  </p>\n</div>"
+        "richTextValue" : "<div class=\"slds-box slds-p-around_large slds-text-align_center\" style=\"background-color: #f7f8fa; border-color: #e5e8ed;\">\n  <p class=\"slds-m-bottom_medium\" style=\"font-size: 1rem; line-height: 1.2;\">\n    We're happy you stopped by! ✨ This site is a live <strong>Salesforce Experience Cloud playground</strong>,\n    so feel free to explore. Click around, <strong>try the components</strong>, and <strong>submit a form or two</strong> to see\n    how it all works behind the scenes. 🚀\n  </p>\n  <p class=\"slds-m-bottom_none\" style=\"font-size: 1rem; line-height: 1.1;\">\n    Curious how it's built? 🛠️ Everything that runs this site is <strong>open source</strong> in the\n    <a href=\"https://github.com/awesomeandrey/minlopro-dx\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>minlopro-dx repository on GitHub</strong></a>,\n    including the <strong>metadata</strong>, <strong>LWCs</strong>, <strong>Apex</strong> and <strong>CI/CD pipelines</strong>. ⭐ Star it, fork it, or borrow ideas\n    for your own org. Happy exploring! 🙌\n  </p>\n</div>"
       },
       "componentName" : "forceCommunity:htmlBlock",
-      "id" : "1bfd2343-aa35-416b-95e0-a5c940f2e01b",
+      "id" : "81cfed15-c895-4859-ae6a-ce7e406c4be7",
       "renderPriority" : "NEUTRAL",
       "renditionMap" : { },
       "type" : "component"
