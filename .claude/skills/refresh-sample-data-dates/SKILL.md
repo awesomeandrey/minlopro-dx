@@ -1,3 +1,8 @@
+---
+name: refresh-sample-data-dates
+description: Scan test/sample data files under config/data/ and shift past dates into the next half of the calendar year, with explicit user approval before writing.
+---
+
 # Refresh Sample Data Dates
 
 Scan all test/sample data files under `config/data/` and shift any past dates into the next half of the calendar year, relative to today.

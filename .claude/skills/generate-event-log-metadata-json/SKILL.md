@@ -1,3 +1,8 @@
+---
+name: generate-event-log-metadata-json
+description: Generate or refresh a CRM Analytics Metadata JSON schema file for a Salesforce Event Log object, so its CSV columns load as typed fields instead of plain text.
+---
+
 # Generate Event Log Metadata JSON
 
 Generate (or refresh) a CRM Analytics Metadata JSON schema file for a given Event Log object, so its CSV columns land in a dataset as typed fields instead of plain text.
@@ -49,34 +54,7 @@ LIMIT
 
     b. Sample the header plus up to ~20 data rows, and infer each column's type: - **Date** — every sampled value matches `yyyy-MM-ddTHH:mm:ss.SSSZ`. - **Numeric** — every non-blank sampled value parses as a number _and_ the column is a genuine measure (duration, count, size, status code — e.g. `RUN_TIME`, `CPU_TIME`, `STATUS_CODE`). Use `scale: 3` if any value has a decimal point, otherwise `scale: 0`. - **Text** — otherwise, including any numeric-looking value that is actually an identifier, version string, raw timestamp, or boolean flag (e.g. `TIMESTAMP`, `API_VERSION`, `*_ID`, `SUCCESS`, `IS_*`, `COUNTS_AGAINST_*`) — cross-check the existing files for this naming pattern before typing a field Numeric. Use `precision: 4000` if any sampled value exceeds 255 characters, otherwise `precision: 255`.
 
-    c. Build the full JSON in `LogFileFieldNames` order, copying the `fileFormat` block verbatim from an existing file (e.g. `ApexCallout-v67.0.json`):
-
-        ```json
-        {
-            "fileFormat": {
-                "charsetName": "UTF-8",
-                "fieldsEnclosedBy": "\"",
-                "fieldsDelimitedBy": ",",
-                "linesTerminatedBy": "\n",
-                "numberOfLinesToIgnore": 1
-            },
-            "objects": [
-                {
-                    "connector": "API",
-                    "description": "<EventType>",
-                    "fullyQualifiedName": "<EventType>",
-                    "label": "<EventType>",
-                    "name": "<EventType>",
-                    "fields": []
-                }
-            ]
-        }
-        ```
-
-        Each field entry always has `description`/`fullyQualifiedName`/`label` equal to `name`, and `isSystemField`/`isUniqueId`/`isMultiValue` set to `false`. Then, by inferred type (key order matters — match it exactly):
-        - **Text**: `type, name, description, fullyQualifiedName, label, isSystemField, isUniqueId, precision (255|4000), defaultValue (""), isMultiValue`
-        - **Numeric**: `type, name, description, fullyQualifiedName, label, isSystemField, isUniqueId, scale (0|3), precision (18), defaultValue ("0"), isMultiValue`
-        - **Date**: `type, name, description, fullyQualifiedName, label, isSystemField, isUniqueId, defaultValue (""), isMultiValue, format ("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")`
+    c. Build the full JSON in `LogFileFieldNames` order. See `references/metadata-json-template.md` for the `fileFormat` skeleton and the exact per-type key order.
 
     d. Delete the temporary downloaded CSV.
 

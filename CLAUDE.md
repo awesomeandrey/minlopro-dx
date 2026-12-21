@@ -26,18 +26,33 @@ Conventions for Apex, LWC, and Aura are defined in `CODECONVENTIONS.md` — alwa
 
 When generating documentation content (READMEs, package `README.md` files, etc.), make it engaging by adding relevant emojis on headers and key terms — but don't bloat the text with them; use sparingly, not on every line.
 
-## Common Commands
+## npm Scripts
 
 Scripts are defined in `package.json`. Key ones:
 
-- Deploying metadata to a scratch/target org: use the `/push-metadata-to-scratch-org` skill (don't call `sf project deploy` manually). Prettier formatting of changed files runs automatically before the push via an npm pre-hook (`presrc:push`, running `pretty-quick` directly) — no separate manual format step.
+- Deploying metadata to a scratch/target org: use the `push-metadata-to-scratch-org` skill (don't call `sf project deploy` manually). Prettier formatting of changed files runs automatically before the push via an npm pre-hook (`presrc:push`, running `pretty-quick` directly) — no separate manual format step.
 - Other npm scripts (formatting, tests, manifests, code analysis) — see `package.json` directly for the full, current list.
 
-The `scripts/` directory (`scripts/util/`, `scripts/deploy/`, `scripts/automations/`) contains the bash/CI scripts backing these commands — treat it as the knowledge base for how a given command actually works.
+The `scripts/` directory (`scripts/util/`, `scripts/deploy/`, `scripts/automations/`) contains the bash/CI scripts backing these npm scripts — treat it as the knowledge base for how a given script actually works.
+
+## Claude Skills
+
+Repeatable Claude workflows for this repo live as project skills in `.claude/skills/<name>/SKILL.md` — not as slash commands in `.claude/commands/` (that directory no longer exists; the commands that used to live there were migrated to skills). A skill is invocable explicitly via `/<name>` and is also auto-discovered when a task matches its description, so no need to remember exact names.
+
+Current skills:
+
+- `push-metadata-to-scratch-org` — deploy local source to the scratch org (wraps `npm run src:push`).
+- `refresh-sample-data-dates` — shift stale past dates in `config/data/` sample files into the next half-year window.
+- `generate-event-log-metadata-json` — generate/refresh a CRM Analytics Metadata JSON schema for an Event Log object.
+- `audit-metadata-api-versions` — audit `src/` metadata for API version distribution and technical debt.
+
+When adding a new repeatable recipe, prefer a new skill under `.claude/skills/` over a one-off command.
 
 ## Workflow
 
 When a new feature request arrives, always suggest switching to plan mode and ask clarifying questions before implementing.
+
+Never run `git commit` unless the user explicitly asks for a commit in that specific instance. This holds even when a plan, skill, or script you're following has commit steps baked in — pause and get explicit go-ahead before running them rather than executing them as written.
 
 ## Other Notes
 

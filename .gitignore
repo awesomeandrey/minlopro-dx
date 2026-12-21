@@ -55,6 +55,10 @@ hardis-report/
 .claude/hook-logs/
 .*-mcp/
 
+# Superpowers plugin scratch docs (specs/plans) - not tracked
+.superpowers/
+docs/superpowers/
+
 # Python (AWS Lambda code)
 **/__pycache__/
 .pytest_cache/
