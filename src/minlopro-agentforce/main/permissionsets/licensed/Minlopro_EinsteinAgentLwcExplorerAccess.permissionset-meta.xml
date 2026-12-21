@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants the baseline permissions to LWC Explorer agent's user to search for and summarize LWCs.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Minlopro - Einstein Agent LWC Explorer Access</label>
+    <license>Einstein Agent</license>
+</PermissionSet>

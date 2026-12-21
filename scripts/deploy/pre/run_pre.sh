@@ -14,7 +14,7 @@ apexFilesDir="./scripts/deploy/pre/apex"
 if [ -d "$apexFilesDir" ]; then
     for file in "$apexFilesDir"/*.apex; do
         if [ -f "$file" ]; then
-            echo "🔵 Running Apex Script [$file] against [$TARGET_ORG_ALIAS] organization..."
+            echo "🟠 Running Apex Script [$file] against [$TARGET_ORG_ALIAS] organization..."
             echo
             sf apex run --target-org "$TARGET_ORG_ALIAS" --file "$file"
         fi

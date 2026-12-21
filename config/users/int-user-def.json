@@ -7,5 +7,5 @@
     "EmailEncodingKey": "UTF-8",
     "LanguageLocaleKey": "en_US",
     "profileName": "Minlopro Integration API Only",
-    "generatePassword": false
+    "generatePassword": true
 }

@@ -122,6 +122,6 @@ public without sharing class DebugTableFormatter {
             }
         }
         // Return the final value as a string if it's not null
-        return currentObject != null ? String.valueOf(currentObject) : null;
+        return currentObject != null ? String.valueOf(currentObject).replaceAll('[^a-zA-Z0-9 -]', '') : null;
     }
 }

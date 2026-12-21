@@ -1,5 +1,5 @@
 @IsTest
-private class LwcComponentSourceActionTest {
+private class LwcComponentFetchTest {
     @IsTest
     static void verifyGetComponentSource() {
         String componentApiName = 'sampleComponent';
@@ -19,17 +19,17 @@ private class LwcComponentSourceActionTest {
         factory.mockDefaultRequest().withResponseBody(JSON.serialize(toolingApiResponse));
         factory.mock();
 
-        LwcComponentSourceAction.Request req = new LwcComponentSourceAction.Request();
+        LwcComponentFetch.Request req = new LwcComponentFetch.Request();
         req.componentApiName = componentApiName;
 
         Test.startTest();
-        List<LwcComponentSourceAction.Response> responses = LwcComponentSourceAction.getComponentSource(
-            new List<LwcComponentSourceAction.Request>{ req }
+        List<LwcComponentFetch.Response> responses = LwcComponentFetch.getComponentSource(
+            new List<LwcComponentFetch.Request>{ req }
         );
         Test.stopTest();
 
         Assert.areEqual(1, responses.size());
-        LwcComponentSourceAction.Response response = responses[0];
+        LwcComponentFetch.Response response = responses[0];
         Assert.areEqual(html, response.html);
         Assert.areEqual(js, response.js);
         Assert.areEqual(metaXml, response.metaXml);

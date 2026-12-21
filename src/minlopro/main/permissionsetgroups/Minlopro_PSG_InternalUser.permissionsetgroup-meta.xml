@@ -5,7 +5,6 @@
     <label>Minlopro - PSG - Internal User 👤</label>
     <mutingPermissionSets>InternalUser_MutedPermissions</mutingPermissionSets>
     <permissionSets>Minlopro_AccessPublicRestEndpoint</permissionSets>
-    <permissionSets>Minlopro_AgentforceUser</permissionSets>
     <permissionSets>Minlopro_ApprovalProcessBreakdown</permissionSets>
     <permissionSets>Minlopro_CarsManager</permissionSets>
     <permissionSets>Minlopro_Core</permissionSets>
@@ -13,6 +12,7 @@
     <permissionSets>Minlopro_CustomAuthProviderAndNC</permissionSets>
     <permissionSets>Minlopro_DLRS</permissionSets>
     <permissionSets>Minlopro_DuplicatesManager</permissionSets>
+    <permissionSets>Minlopro_EinsteinGptPromptTemplateRunner</permissionSets>
     <permissionSets>Minlopro_FilesManager</permissionSets>
     <permissionSets>Minlopro_ForceComSite</permissionSets>
     <permissionSets>Minlopro_GithubWebhook</permissionSets>
