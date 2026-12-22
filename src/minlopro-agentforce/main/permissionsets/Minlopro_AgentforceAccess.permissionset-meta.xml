@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
-    <classAccesses>
-        <apexClass>ComponentAnalyzerController</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
-        <apexClass>LwcComponentSourceAction</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
+    <description>Grants the Execute Prompt Templates permission so users can run prompt templates.</description>
     <fieldPermissions>
         <editable>true</editable>
         <field>Account.AiPoem__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>Minlopro - Agentforce User</label>
+    <label>Minlopro - Agentforce Access</label>
+    <license>EinsteinGPTPromptTemplatesPsl</license>
     <objectPermissions>
         <allowCreate>false</allowCreate>
         <allowDelete>false</allowDelete>
@@ -23,7 +17,7 @@
         <modifyAllRecords>false</modifyAllRecords>
         <object>Account</object>
         <viewAllFields>true</viewAllFields>
-        <viewAllRecords>true</viewAllRecords>
+        <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
     <objectPermissions>
         <allowCreate>false</allowCreate>
@@ -47,4 +41,8 @@
         <tab>standard-Account</tab>
         <visibility>Visible</visibility>
     </tabSettings>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>ExecutePromptTemplates</name>
+    </userPermissions>
 </PermissionSet>

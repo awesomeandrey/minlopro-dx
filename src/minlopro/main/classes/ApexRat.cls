@@ -21,7 +21,7 @@ public with sharing class ApexRat implements Queueable, Schedulable {
         Logger.debug(this.params);
     }
 
-    public class MyException extends Exception {
+    public class DebugException extends Exception {
         public User contextUser;
     }
 }

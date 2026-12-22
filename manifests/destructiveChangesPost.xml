@@ -1,36 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
-        <members>ApexFlexQueueOverflowDemo</members>
-        <members>ExternalObjectsDemo</members>
-        <members>PartyApiService</members>
-        <members>PartyApiServiceTest</members>
-        <members>PartyApiServiceWithSearchMocks</members>
-        <members>SfmcSwitcherFinalizerDemo</members>
-        <members>VipIndicatorController</members>
-        <members>VipIndicatorControllerTest</members>
-        <name>ApexClass</name>
-    </types>
-    <types>
-        <members>FeatureToggle.EnableVipIndicator</members>
-        <members>FeatureToggle.EnableVipIndicatorMock</members>
-        <name>CustomMetadata</name>
-    </types>
-    <types>
-        <members>PartyApi</members>
-        <name>ExternalCredential</name>
-    </types>
-    <types>
-        <members>vipIndicator</members>
-        <name>LightningComponentBundle</name>
-    </types>
-    <types>
-        <members>PartyApi</members>
-        <name>NamedCredential</name>
-    </types>
-    <types>
-        <members>VipIndicatorUser</members>
+        <members>Minlopro_AgentforceUser</members>
         <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>Case.ShareWithAdmins</members>
+        <name>SharingCriteriaRule</name>
+    </types>
+    <types>
+        <members>Account.GrantAccessToGuestUser</members>
+        <members>Opportunity.GrantAccessToGuestUser</members>
+        <name>SharingGuestRule</name>
     </types>
     <version>67.0</version>
 </Package>

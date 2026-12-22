@@ -9,6 +9,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
+        <apexClass>ComponentAnalyzerController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
         <apexClass>DatatableContactsController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
@@ -18,6 +22,10 @@
     </classAccesses>
     <classAccesses>
         <apexClass>KeysetPaginationController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>LwcComponentSourceAction</apexClass>
         <enabled>true</enabled>
     </classAccesses>
     <classAccesses>
