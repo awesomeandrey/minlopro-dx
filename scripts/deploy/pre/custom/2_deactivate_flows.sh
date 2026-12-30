@@ -16,7 +16,7 @@ if [ ${#flow_api_names[@]} -eq 0 ]; then
 fi
 
 for flow_name in "${flow_api_names[@]}"; do
-  bash ./scripts/util/flows-mgmt/deactivate_flow_by_developer_name.sh \
+  bash ./scripts/util/miscellaneous/deactivate_flow_by_developer_name.sh \
     "$TARGET_ORG_ALIAS" \
     "$flow_name"
 done

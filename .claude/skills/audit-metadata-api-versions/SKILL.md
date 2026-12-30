@@ -1,6 +1,6 @@
 ---
 name: audit-metadata-api-versions
-description: Analyze all Salesforce metadata components under src/ to identify API version distribution and technical debt, via scripts/util/metadata/audit-api-versions.sh.
+description: Analyze all Salesforce metadata components under src/ to identify API version distribution and technical debt, via scripts/util/miscellaneous/audit-api-versions.sh.
 ---
 
 # Audit Salesforce Metadata API Versions
@@ -17,7 +17,7 @@ Analyze all Salesforce metadata components in the project to identify API versio
 
 ### Step 2: Leverage the Audit Script
 
-Use the existing `scripts/util/metadata/audit-api-versions.sh` bash script that does the following:
+Use the existing `../../../scripts/util/miscellaneous/audit-api-versions.sh` bash script that does the following:
 
 **Script Requirements:**
 
@@ -56,8 +56,8 @@ Use the existing `scripts/util/metadata/audit-api-versions.sh` bash script that 
 
 ### Step 3: Execute the Script
 
-1. Make the script executable: `chmod +x scripts/util/metadata/audit-api-versions.sh`
-2. Run the script: `./scripts/util/metadata/audit-api-versions.sh`
+1. Make the script executable: `chmod +x scripts/util/miscellaneous/audit-api-versions.sh`
+2. Run the script: `./scripts/util/miscellaneous/audit-api-versions.sh`
 3. Capture both stdout and any errors
 
 ### Step 4: Analyze Results

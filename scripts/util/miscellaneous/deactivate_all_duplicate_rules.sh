@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # How to use:
-# - bash ./scripts/util/duplicates-mgmt/deactivate_all_duplicate_rules.sh
-# - echo $TARGET_ORG_ALIAS | bash ./scripts/util/duplicates-mgmt/deactivate_all_duplicate_rules.sh
+# - bash ./scripts/util/miscellaneous/deactivate_all_duplicate_rules.sh
+# - echo $TARGET_ORG_ALIAS | bash ./scripts/util/miscellaneous/deactivate_all_duplicate_rules.sh
 
 # Enable errexit option to exit on command failure
 set -e

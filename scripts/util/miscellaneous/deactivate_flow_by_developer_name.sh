@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # How to use:
-# - bash ./scripts/util/flows-mgmt/deactivate_flow_by_developer_name.sh "TARGET_ORG_ALIAS" "FLOW_DEVELOPER_NAME"
+# - bash ./scripts/util/miscellaneous/deactivate_flow_by_developer_name.sh "TARGET_ORG_ALIAS" "FLOW_DEVELOPER_NAME"
 
 set -e
 

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 
 # How to use:
-# - bash ./scripts/util/metadata/refresh_metadata.sh
-# - bash ./scripts/util/metadata/refresh_metadata.sh "org_alias" "src"
+# - bash ./scripts/util/refresh_metadata_by_folder.sh
 
 TARGET_ORG_ALIAS="$1"
 METADATA_FOLDER_PATH="$2"
