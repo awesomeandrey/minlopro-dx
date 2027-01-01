@@ -20,12 +20,12 @@ MODE=$(echo "$MODE" | awk '{print tolower($0)}')
 case $MODE in
   hard)
     echo "🔵 Running Hard Deploy ($TEST_LEVEL) to [$TARGET_ORG_ALIAS] organization..."
-    touch "$FLAGS_DIR/verbose"
+    touch "$FLAGS_DIR/concise"
     ;;
   dry-run)
     echo "🔵 Running Dry-Run Deploy ($TEST_LEVEL) against [$TARGET_ORG_ALIAS] organization..."
     touch "$FLAGS_DIR/dry-run"
-    touch "$FLAGS_DIR/concise"
+    touch "$FLAGS_DIR/verbose"
     ;;
   *)
     echo "🔴 Invalid deployment mode specified. Allowed values are: hard, dry-run."

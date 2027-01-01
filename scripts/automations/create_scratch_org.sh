@@ -48,6 +48,9 @@ $DEV_HUB_ALIAS
 $SCRATCH_ORG_ALIAS
 EOF
 
+# Create Service Agent User
+bash ./scripts/util/data-seeding/create_org_users.sh "$SCRATCH_ORG_ALIAS" "$ADMIN_EMAIL" --service-agent
+
 # Run PRE-deploy scripts
 echo "$SCRATCH_ORG_ALIAS" | bash ./scripts/deploy/pre/run_pre.sh
 
@@ -58,7 +61,7 @@ npm run sf:manifest:create:full
 bash ./scripts/deploy/deploy.sh "$SCRATCH_ORG_ALIAS" "hard"
 
 # Create QA + Integration users
-bash ./scripts/util/data-seeding/create_org_users.sh "$SCRATCH_ORG_ALIAS" "$ADMIN_EMAIL"
+bash ./scripts/util/data-seeding/create_org_users.sh "$SCRATCH_ORG_ALIAS" "$ADMIN_EMAIL" --qa-user --integration-user
 
 # Run POST-deploy scripts
 echo "$SCRATCH_ORG_ALIAS" | bash ./scripts/deploy/post/run_post.sh

@@ -1,5 +1,5 @@
 @SuppressWarnings('PMD')
-public inherited sharing class LwcComponentSourceAction {
+public inherited sharing class LwcComponentFetch {
     public class Request {
         @InvocableVariable(label='Component API Name' required=true)
         public String componentApiName;

@@ -87,6 +87,10 @@ public inherited sharing class ToolingApi {
     }
 
     public class LightningComponentBundle {
+        public Id Id;
         public String DeveloperName;
+        public String NamespacePrefix;
+        public String MasterLabel;
+        public String Description;
     }
 }

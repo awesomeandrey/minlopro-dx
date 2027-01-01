@@ -5,10 +5,10 @@
 # - echo 'ORG_ALIAS' | bash ./scripts/deploy/pre/custom/2_deactivate_flows.sh
 
 read -r -p "🔶 Enter target org alias: " TARGET_ORG_ALIAS
-echo "🔵 Deactivating flows for [$TARGET_ORG_ALIAS] organization..."
+echo "🟠 Deactivating flows for [$TARGET_ORG_ALIAS] organization..."
 
 declare -a flow_api_names
-flow_api_names=("Minlopro_CodeAnalyzerTest" "Minlopro_OmniAutoLogin")
+flow_api_names=("Minlopro_CodeAnalyzerTest" "Minlopro_UnknownFlowApiName")
 
 if [ ${#flow_api_names[@]} -eq 0 ]; then
   echo "No flows to deactivate."
@@ -16,7 +16,7 @@ if [ ${#flow_api_names[@]} -eq 0 ]; then
 fi
 
 for flow_name in "${flow_api_names[@]}"; do
-  bash ./scripts/util/flows-mgmt/deactivate_flow_by_developer_name.sh \
+  bash ./scripts/util/miscellaneous/deactivate_flow_by_developer_name.sh \
     "$TARGET_ORG_ALIAS" \
     "$flow_name"
 done

@@ -69,17 +69,11 @@ jobs:
         with:
           run-arguments: ${{ steps.compose-args.outputs.code-analyzer-args }}
           results-artifact-name: ${{ steps.compose-args.outputs.code-analyzer-artifact-name }}
-      - name: "Download Artifact w Scan Results"
-        if: steps.run-code-analyzer.outputs.num-violations > 0
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ steps.compose-args.outputs.code-analyzer-artifact-name }}
-          path: code-scan-results
       - name: "Upload SARIF Scan Results"
         if: steps.run-code-analyzer.outputs.num-violations > 0
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: code-scan-results/scan-result.sarif
+          sarif_file: scan-result.sarif
       - name: "Check the Outputs to Determine Whether to Fail"
         if: steps.run-code-analyzer.outputs.exit-code > 0
         run: exit 1

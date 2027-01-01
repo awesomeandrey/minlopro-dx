@@ -1,0 +1,11 @@
+{
+    "Alias": "agent",
+    "FirstName": "Minlopro",
+    "LastName": "Service Agent User",
+    "TimeZoneSidKey": "Europe/Kyiv",
+    "LocaleSidKey": "en_US",
+    "EmailEncodingKey": "UTF-8",
+    "LanguageLocaleKey": "en_US",
+    "profileName": "Einstein Agent User",
+    "generatePassword": true
+}

@@ -12,7 +12,7 @@ NoColor='\033[0m'
 
 # Capture target org alias
 read -r -p "🔶 Enter target org alias to generate '.env' file for: " TARGET_ORG_ALIAS
-echo "🔵 Resolving environment variables for [$TARGET_ORG_ALIAS] organization..."
+echo "🟠 Resolving environment variables for [$TARGET_ORG_ALIAS] organization..."
 
 # Copy content of '.env.manifest' file to '.env' in repository root (force overwrite)
 ENV_FILEPATH=".env"
@@ -43,6 +43,7 @@ userInfoJson=$(sf org user display --json --target-org="$TARGET_ORG_ALIAS")
 instanceUrl="$(echo "$orgInfoJson" | jq -r '.result.instanceUrl')"
 add_or_update_env_var "SF_ADMIN_ID" "$(echo "$userInfoJson" | jq -r '.result.id' | awk '{print substr($0, 1, 15)}')"
 add_or_update_env_var "SF_ADMIN_USERNAME" "$(echo "$userInfoJson" | jq -r '.result.username')"
+add_or_update_env_var "SF_SERVICE_AGENT_USER_USERNAME" "$(echo "$TARGET_ORG_ALIAS" | bash ./scripts/deploy/pre/env-var-scripts/get_service_agent_user_username.sh)"
 add_or_update_env_var "SF_MINLOPRO_JIT_HANDLER_ID" "$(echo "$TARGET_ORG_ALIAS" | bash ./scripts/deploy/pre/env-var-scripts/get_jit_handler_id.sh)"
 add_or_update_env_var "SF_INSTANCE_ID" "$(echo "$orgInfoJson" | jq -r '.result.id')"
 add_or_update_env_var "SF_INSTANCE_URL" "$instanceUrl"

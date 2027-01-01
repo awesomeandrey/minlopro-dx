@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants additional access beyond baseline permission for the LWC Explorer agent's user.</description>
+    <classAccesses>
+        <apexClass>LwcComponentFetch</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <classAccesses>
+        <apexClass>LwcComponentSearch</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Minlopro - LWC Explorer Access Extended</label>
+</PermissionSet>

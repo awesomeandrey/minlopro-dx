@@ -103,17 +103,29 @@ public without sharing class Constants {
                 return this.usersByAlias.get(this.intUserAlias);
             }
         }
+        public final User ServiceAgentUser {
+            get {
+                return this.usersByAlias.get(this.serviceAgentUserAlias);
+            }
+        }
 
         private final String autoProcAlias = 'autoproc';
         private final String qaUserAlias = 'qauser';
         private final String intUserAlias = 'intuser';
+        private final String serviceAgentUserAlias = 'agent';
         private final Map<String, User> usersByAlias = new Map<String, User>();
 
         private Users() {
             for (User userItem : [
                 SELECT Id, Name, Profile.Name, IsActive, Alias
                 FROM User
-                WHERE Alias IN :Lists.of(this.autoProcAlias, this.qaUserAlias, this.intUserAlias)
+                WHERE
+                    Alias IN :new List<String>{
+                        this.autoProcAlias,
+                        this.qaUserAlias,
+                        this.intUserAlias,
+                        this.serviceAgentUserAlias
+                    }
                 LIMIT 10
             ]) {
                 this.usersByAlias.put(userItem.Alias, userItem);
@@ -190,6 +202,11 @@ public without sharing class Constants {
         public Profile AnalyticsCloudIntegrationUser {
             get {
                 return this.byName.get('Analytics Cloud Integration User');
+            }
+        }
+        public Profile EinsteinAgentUser {
+            get {
+                return this.byName.get('Einstein Agent User');
             }
         }
 
@@ -316,6 +333,16 @@ public without sharing class Constants {
         public PermissionSet EinsteinAnalyticsPlusUser {
             get {
                 return this.byName.get('EinsteinAnalyticsPlusUser');
+            }
+        }
+        public PermissionSet Minlopro_EinsteinAgentLwcExplorerAccess {
+            get {
+                return this.byName.get('Minlopro_EinsteinAgentLwcExplorerAccess');
+            }
+        }
+        public PermissionSet Minlopro_LwcExplorerAccessExtended {
+            get {
+                return this.byName.get('Minlopro_LwcExplorerAccessExtended');
             }
         }
 

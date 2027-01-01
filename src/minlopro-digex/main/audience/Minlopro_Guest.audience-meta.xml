@@ -18,10 +18,10 @@
     <isDefaultAudience>false</isDefaultAudience>
     <targets>
         <target>
-            <groupName>4524c642-fc12-46c3-a850-f1494e4393d8$#$1bfd2343-aa35-416b-95e0-a5c940f2e01b</groupName>
+            <groupName>4524c642-fc12-46c3-a850-f1494e4393d8$#$81cfed15-c895-4859-ae6a-ce7e406c4be7</groupName>
             <priority>1</priority>
             <targetType>ExperienceVariation</targetType>
-            <targetValue>Home_Rich_Content_Editor_1_Component</targetValue>
+            <targetValue>Home_HTML_Editor_Component</targetValue>
         </target>
     </targets>
 </Audience>
